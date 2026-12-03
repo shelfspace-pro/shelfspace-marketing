@@ -1,6 +1,6 @@
-// The homepage "Every video on the channel" strip (index.html #watch), built from the PUBLIC
+// The /cannabis "Every video on the channel" strip (cannabis.html #watch; on the homepage until 12/02/2026), built from the PUBLIC
 // videos in video-catalog.json. build-tutorials.mjs rewrites it on every run; check-video-strip.mjs
-// fails when index.html drifts from it.
+// fails when cannabis.html drifts from it.
 //
 // Why: the strip was pasted by hand and kept 29 store-side videos after the channel went
 // brand-only (10/28/2026), plus thumbnails the browser had cached from before the 10/29 redesign.
@@ -41,6 +41,6 @@ export function buildStrip(catalog) {
 
 export function applyStrip(html, catalog) {
   const a = html.indexOf(START), b = html.indexOf(END);
-  if (a < 0 || b < a) throw new Error("video-strip: index.html has no VIDEO-STRIP markers");
+  if (a < 0 || b < a) throw new Error("video-strip: cannabis.html has no VIDEO-STRIP markers");
   return html.slice(0, a) + buildStrip(catalog) + html.slice(b + END.length);
 }

@@ -20,9 +20,10 @@ export const NAV_LABEL = "Schedule a Demo";
 // Same day: the homepage bottom CTA (home-cta) is one huge "Upgrade your business" button, no card, no microcopy.
 // 10/26/2026 (Chris): every in-page /pricing button reads "Schedule a Demo", no microcopy line (the nav button stays sitewide).
 export const PRICING_DEMO = ["pricing-hero", "pricing-o-stack", "pricing-o-stack-2", "pricing-o-trial", "pricing-body"];
-export const LABEL_OVERRIDES = new Map([["home-hero", "Schedule a Demo"], ["home-hero-2", "Get Profitable"], ["home-cta", "Upgrade your business"], ...PRICING_DEMO.map((id) => [id, "Schedule a Demo"]), ["pricing-o-guarantee", "Try it free for 30 days"]]);
+export const LABEL_OVERRIDES = new Map([["home-hero", "Schedule a Demo"], ["home-hero-2", "Get Profitable"], ["home-cta", "Upgrade your business"], ["cannabis-hero", "Schedule a Demo"], ["cannabis-cta", "Upgrade your business"], ...PRICING_DEMO.map((id) => [id, "Schedule a Demo"]), ["pricing-o-guarantee", "Try it free for 30 days"]]);
+// 12/02/2026: the old homepage moved to /cannabis whole, so its hero + big CTA keep their labels there (cannabis-hero, cannabis-cta).
 // pricing-o-guarantee (10/26): the big white trial button on the guarantee — it books a DEMO, never the self-serve signup.
-export const NO_MICRO = new Set(["home-hero", "home-hero-2", "home-cta", ...PRICING_DEMO, "pricing-o-guarantee"]);
+export const NO_MICRO = new Set(["home-hero", "home-hero-2", "home-cta", "cannabis-hero", "cannabis-cta", ...PRICING_DEMO, "pricing-o-guarantee"]);
 export const labelFor = (id) => LABEL_OVERRIDES.get(id) || LABEL;
 
 export const MICRO = {

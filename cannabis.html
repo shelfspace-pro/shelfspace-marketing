@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cannabis AR and AP Automation | ShelfSpace</title>
+<meta name="description" content="Cannabis collections software: invoices in your name, stores followed up until they pay. Free for 30 days.">
+<link rel="canonical" href="https://shelfspace.pro/cannabis">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShelfSpace">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://shelfspace.pro/cannabis">
+<meta property="og:title" content="Cannabis AR and AP Automation | ShelfSpace">
+<meta property="og:description" content="Cannabis collections software: invoices in your name, stores followed up until they pay. Free for 30 days.">
+<meta property="og:image" content="https://shelfspace.pro/og-image-v8.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cannabis AR and AP Automation | ShelfSpace">
+<meta name="twitter:description" content="Cannabis collections software: invoices in your name, stores followed up until they pay. Free for 30 days.">
+<meta name="twitter:image" content="https://shelfspace.pro/og-image-v8.png">
+<meta name="apple-mobile-web-app-title" content="ShelfSpace">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css" id="ss-css">
+<script>/* css self-heal: re-fetch any same-origin stylesheet whose download failed */(function(){function bad(l){try{return !l.sheet||!l.sheet.cssRules.length;}catch(e){return true;}}function fail(){this._f=1;setTimeout(heal,1500);}function heal(one){var ls=one&&one.nodeType===1?[one]:document.querySelectorAll('link[rel="stylesheet"]');for(var i=0;i<ls.length;i++){var l=ls[i];if(l.hasAttribute('data-retry')||l.disabled||l.href.indexOf(location.origin+'/')!==0||!bad(l))continue;var r=l._r;if(r&&!r._f)continue;var n=l._n||0;if(n>=2)continue;l._n=n+1;if(r&&r.parentNode)r.parentNode.removeChild(r);r=document.createElement('link');r.rel='stylesheet';r.setAttribute('data-retry','');r.href=l.href.split('?')[0]+'?retry='+Date.now();r.onerror=fail;r.onload=function(){if(bad(this))fail.call(this);};l._r=r;l.parentNode.insertBefore(r,l.nextSibling);}}heal();document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='LINK'&&t.rel==='stylesheet')heal(t);},true);window.addEventListener('load',heal);window.addEventListener('pageshow',heal);})();</script>
+<style>
+@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Reveals */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+.reveal-delay-4 { transition-delay: 0.6s; }
+
+/* Hero */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 120px 48px 80px; overflow: hidden; background: var(--white); }
+.hero-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; }
+.hero-bg-gradient { position: absolute; top: -30%; right: -20%; width: 900px; height: 900px; background: radial-gradient(circle, rgba(149,213,178,0.2) 0%, rgba(149,213,178,0) 70%); animation: float 8s ease-in-out infinite; }
+.hero-bg-gradient-2 { position: absolute; bottom: -20%; left: -15%; width: 700px; height: 700px; background: radial-gradient(circle, rgba(27,67,50,0.06) 0%, rgba(27,67,50,0) 70%); animation: float 10s ease-in-out infinite; animation-delay: -3s; }
+.hero-grid-lines { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 1200px; height: 100%; opacity: 0.035; background-image: linear-gradient(var(--green-deep) 1px, transparent 1px), linear-gradient(90deg, var(--green-deep) 1px, transparent 1px); background-size: 80px 80px; pointer-events: none; }
+.hero-parallax-layer { position: absolute; top: 0; left: 0; right: 0; bottom: 0; will-change: transform; }
+.hero-split { position: relative; z-index: 2; max-width: 1200px; width: 100%; display: flex; align-items: center; gap: 64px; }
+.hero-content { flex: 1; text-align: left; }
+.hero h1 { font-size: clamp(36px, 6vw, 72px); font-weight: 700; line-height: 1.05; letter-spacing: -2px; color: var(--green-deep); margin-bottom: 32px; animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.2s both; }
+.hero-actions { display: flex; align-items: center; gap: 16px; animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.4s both; }
+.hero-founder-credit { font-size: 14px; color: var(--slate-500); margin-top: 24px; animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.55s both; }
+.hero-founder-credit a { color: var(--green-dark); text-decoration: none; font-weight: 500; }
+.hero-trust { display: flex; align-items: center; gap: 8px; margin-top: 16px; animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.65s both; }
+.hero-trust img { height: 18px; opacity: 0.5; }
+.hero-trust span { font-size: 11px; font-weight: 600; color: var(--slate-500); }
+
+/* Hero centered solo content (replaces side-by-side hero-demo layout) */
+.hero-content--solo { text-align: center; max-width: 880px; margin: 0 auto; }
+.hero-content--solo .hero-actions { justify-content: center; }
+.hero-content--solo .hero-trust { justify-content: center; }
+
+/* Hero rotating headline */
+.hero-rotator {
+  position: relative; display: block;
+  margin-bottom: 32px;
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  font-weight: 700;
+  color: var(--green-deep);
+  animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+}
+.hero-rotator-ghost {
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-rotator-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(14px);
+  will-change: opacity, transform;
+}
+@keyframes heroRotate {
+  0%     { opacity: 0; transform: translateY(14px); }
+  3%     { opacity: 1; transform: translateY(0); }
+  16%    { opacity: 1; transform: translateY(0); }
+  19%    { opacity: 0; transform: translateY(-14px); }
+  100%   { opacity: 0; transform: translateY(-14px); }
+}
+.hero-rotator-slide:nth-child(1) { animation: heroRotate 18s ease-out infinite; }
+.hero-rotator-slide:nth-child(2) { animation: heroRotate 18s ease-out infinite; animation-delay: 3s; }
+.hero-rotator-slide:nth-child(3) { animation: heroRotate 18s ease-out infinite; animation-delay: 6s; }
+.hero-rotator-slide:nth-child(4) { animation: heroRotate 18s ease-out infinite; animation-delay: 9s; }
+.hero-rotator-slide:nth-child(5) { animation: heroRotate 18s ease-out infinite; animation-delay: 12s; }
+.hero-rotator-slide:nth-child(6) { animation: heroRotate 18s ease-out infinite; animation-delay: 15s; }
+
+/* Hero-claim accent (number color — used by case-studies-lead) */
+.hero-claim-num { color: var(--green-deep); }
+.nav-progress { position: absolute; bottom: 0; left: 0; height: 2px; width: 100%; background: linear-gradient(90deg, var(--green-accent), var(--green-mid)); transform: scaleX(var(--scroll-progress, 0)); transform-origin: left; }
+
+/* Founder Strip */
+.founder-strip { background: var(--green-ghost); border-top: 1px solid rgba(149,213,178,0.3); border-bottom: 1px solid rgba(149,213,178,0.3); padding: 40px 48px; }
+.founder-strip-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 28px; }
+.founder-strip-photo { flex-shrink: 0; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: center 25%; box-shadow: 0 4px 16px rgba(27,67,50,0.12); display: block; }
+.founder-strip-text { flex: 0 1 auto; min-width: 0; }
+.founder-strip-eyebrow { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--slate-500); margin-bottom: 8px; }
+.founder-strip-quote { font-size: 17px; font-weight: 500; line-height: 1.5; color: var(--slate-800); margin: 0 0 10px; max-width: 640px; }
+.founder-strip-meta { font-size: 13px; color: var(--slate-600); display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.founder-strip-meta a.founder-strip-li { display: inline-flex; align-items: center; color: var(--slate-600); transition: color 0.2s; }
+.founder-strip-meta a.founder-strip-li:hover { color: var(--green-mid); }
+.founder-strip-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--green-dark); text-decoration: none; transition: color 0.2s; }
+.founder-strip-link:hover { color: var(--green-deep); }
+@media (max-width: 700px) {
+  .founder-strip { padding: 32px 24px; }
+  .founder-strip-inner { flex-direction: column; text-align: center; gap: 16px; }
+  .founder-strip-photo { width: 80px; height: 80px; }
+  .founder-strip-meta { justify-content: center; }
+}
+
+/* Ultimate Calculator */
+.uc-section { background: var(--slate-50); padding: 100px 48px; }
+.uc-header { text-align: center; max-width: 600px; margin: 0 auto 48px; }
+.uc-container { max-width: 720px; margin: 0 auto; }
+.uc-slider-wrapper { margin-bottom: 40px; }
+.uc-revenue-display { text-align: center; font-family: var(--font-mono); font-size: clamp(32px, 4vw, 48px); font-weight: 700; color: var(--green-deep); letter-spacing: -1px; margin-bottom: 16px; }
+.uc-slider { width: 100%; -webkit-appearance: none; appearance: none; height: 8px; border-radius: 4px; background: var(--slate-200); outline: none; }
+.uc-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 28px; height: 28px; border-radius: 50%; background: var(--green-deep); cursor: pointer; box-shadow: 0 2px 8px rgba(27,67,50,0.3); }
+.uc-slider::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: var(--green-deep); cursor: pointer; border: none; box-shadow: 0 2px 8px rgba(27,67,50,0.3); }
+.uc-slider-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--slate-500); margin-top: 8px; }
+.uc-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: 16px; overflow: hidden; }
+.uc-col-headers { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); padding: 16px 20px 12px; border-bottom: 1px solid var(--slate-100); }
+.uc-col-headers span { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-align: center; }
+.uc-col-headers span:first-child { text-align: left; }
+.uc-col-headers .uc-col--low { color: var(--slate-500); }
+.uc-col-headers .uc-col--mid { color: var(--green-dark); }
+.uc-col-headers .uc-col--high { color: var(--green-deep); }
+.uc-row { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); padding: 20px; border-bottom: 1px solid var(--slate-100); align-items: center; }
+.uc-row:last-child { border-bottom: none; }
+.uc-row-label a { font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--green-deep); text-decoration: none; }
+.uc-row-label a:hover { text-decoration: underline; }
+.uc-row-desc { font-size: 12px; color: var(--slate-500); margin-top: 2px; }
+.uc-val { text-align: center; }
+.uc-val-year { font-family: var(--font-mono); font-size: clamp(16px, 2vw, 20px); font-weight: 700; letter-spacing: -0.5px; }
+.uc-val-month { font-size: 12px; color: var(--slate-500); margin-top: 2px; }
+.uc-val-sub { font-size: 11px; color: var(--slate-500); margin-top: 2px; }
+.uc-val--low .uc-val-year { color: var(--slate-600); }
+.uc-val--mid .uc-val-year { color: var(--green-dark); }
+.uc-val--high .uc-val-year { color: var(--green-deep); }
+.uc-row--mid-bg { background: var(--green-ghost); }
+.uc-total { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); padding: 20px; background: var(--green-deep); }
+.uc-total-label { font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.5px; }
+.uc-total-val { text-align: center; font-family: var(--font-mono); font-size: clamp(18px, 2.2vw, 24px); font-weight: 700; color: var(--white); letter-spacing: -0.5px; }
+.uc-ebitda { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); padding: 14px 20px; background: var(--green-dark); }
+.uc-ebitda-label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85); }
+.uc-ebitda-val { text-align: center; font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: rgba(255,255,255,0.85); }
+.uc-bottom { text-align: center; margin-top: 32px; }
+.uc-bottom-tag { font-size: 15px; font-weight: 500; color: var(--green-dark); margin-bottom: 24px; }
+.uc-bottom-sub { font-size: 14px; color: var(--slate-500); margin-top: 12px; }
+.uc-bottom-disclaimer { font-size: 11px; color: var(--slate-500); margin-top: 16px; }
+@media (max-width: 640px) {
+  .uc-section { padding: 60px 24px; }
+  .uc-col-headers { display: none; }
+  .uc-row { grid-template-columns: 1fr; gap: 12px; padding: 20px; }
+  .uc-row-label { margin-bottom: 4px; }
+  .uc-val { display: flex; justify-content: space-between; align-items: baseline; text-align: left; padding: 4px 0; }
+  .uc-val::before { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+  .uc-val--low::before { content: 'Conservative'; color: var(--slate-500); }
+  .uc-val--mid::before { content: 'Typical'; color: var(--green-dark); }
+  .uc-val--high::before { content: 'Aggressive'; color: var(--green-deep); }
+  .uc-val-month { display: inline; margin-left: 8px; }
+  .uc-val-sub { display: inline; margin-left: 8px; }
+  .uc-total { grid-template-columns: 1fr; gap: 8px; padding: 20px; }
+  .uc-total-val { text-align: left; display: flex; justify-content: space-between; }
+  .uc-total-val::before { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); align-self: center; }
+  .uc-total-val:nth-child(2)::before { content: 'Conservative'; }
+  .uc-total-val:nth-child(3)::before { content: 'Typical'; }
+  .uc-total-val:nth-child(4)::before { content: 'Aggressive'; }
+  .uc-ebitda { grid-template-columns: 1fr; gap: 4px; padding: 14px 20px; }
+  .uc-ebitda-val { text-align: left; display: flex; justify-content: space-between; }
+  .uc-ebitda-val::before { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(255,255,255,0.35); align-self: center; }
+  .uc-ebitda-val:nth-child(2)::before { content: 'Conservative'; }
+  .uc-ebitda-val:nth-child(3)::before { content: 'Typical'; }
+  .uc-ebitda-val:nth-child(4)::before { content: 'Aggressive'; }
+}
+
+/* Case Studies */
+.case-studies { background: var(--white); padding: 100px 0 40px; }
+.case-studies-inner { max-width: 100%; }
+.case-studies-header { text-align: center; margin-bottom: 48px; padding: 0 48px; }
+.case-studies-header h2 { font-size: clamp(28px, 3.5vw, 40px); font-weight: 700; color: var(--green-deep); letter-spacing: -1.5px; margin-bottom: 12px; }
+.case-studies-header p { font-size: 17px; color: var(--slate-500); max-width: 540px; margin: 0 auto; }
+.case-studies-header .case-studies-lead { font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; color: var(--green-deep); line-height: 1.35; letter-spacing: -0.5px; max-width: 720px; margin: 0 auto 12px; }
+.case-studies-header .case-studies-lead strong { font-family: var(--font-mono); font-size: 0.7em; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--green-dark); margin-right: 6px; }
+.case-studies-header .case-studies-lead .hero-claim-num { color: var(--green-deep); font-family: var(--font-mono); }
+.case-filters { display: flex; justify-content: center; gap: 8px; margin-bottom: 40px; flex-wrap: wrap; padding: 0 48px; }
+.case-filter { padding: 8px 20px; border-radius: 100px; border: 1px solid var(--slate-200); background: var(--white); font-family: var(--font-display); font-size: 14px; font-weight: 500; color: var(--slate-500); cursor: pointer; transition: all 0.2s; }
+.case-filter:hover { border-color: var(--green-accent); color: var(--green-deep); }
+.case-filter.active { background: var(--green-deep); color: var(--white); border-color: var(--green-deep); }
+.case-grid { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 0 48px 16px; scrollbar-width: none; }
+.case-grid::-webkit-scrollbar { display: none; }
+.case-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: 16px; padding: 32px 28px; min-width: 340px; max-width: 340px; flex-shrink: 0; scroll-snap-align: start; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s, opacity 0.3s; display: flex; flex-direction: column; }
+.case-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(27,67,50,0.1); }
+.case-card.hidden { display: none; }
+.case-tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; padding: 4px 12px; border-radius: 100px; margin-bottom: 16px; }
+.case-tag--ap { background: rgba(27,67,50,0.08); color: var(--green-deep); }
+.case-tag--consignment { background: rgba(59,130,246,0.08); color: #2563eb; }
+.case-tag--credit { background: rgba(217,119,6,0.08); color: #b45309; }
+.case-tag--ops { background: rgba(124,58,237,0.08); color: #7c3aed; }
+.case-tag--brand { background: rgba(13,148,136,0.08); color: #0f766e; }
+.case-amount { font-family: var(--font-mono); font-size: clamp(28px, 3vw, 36px); font-weight: 700; color: var(--green-deep); letter-spacing: -1.5px; margin-bottom: 8px; }
+.case-headline { font-size: 17px; font-weight: 600; color: var(--slate-800); line-height: 1.4; margin-bottom: 12px; }
+.case-summary { font-size: 15px; line-height: 1.65; color: var(--slate-500); margin-bottom: 20px; }
+.case-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--slate-100); margin-top: auto; }
+.case-speed { font-size: 13px; font-weight: 600; color: var(--green-dark); display: flex; align-items: center; gap: 6px; }
+.case-speed::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green-accent); flex-shrink: 0; }
+.case-link { font-size: 14px; font-weight: 600; color: var(--green-deep); text-decoration: none; display: flex; align-items: center; gap: 4px; transition: gap 0.2s; }
+.case-link:hover { gap: 8px; }
+.case-grid-wrap { position: relative; }
+.case-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--slate-200); background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--green-deep); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; box-shadow: 0 2px 12px rgba(27,67,50,0.1); }
+.case-arrow:hover { background: var(--green-deep); color: var(--white); border-color: var(--green-deep); }
+.case-arrow--left { left: 12px; }
+.case-arrow--right { right: 12px; }
+.case-arrow.is-hidden { opacity: 0.35; cursor: default; }
+@media (max-width: 900px) {
+  .case-studies { padding: 60px 0 24px; }
+  .case-studies-header { padding: 0 24px; }
+  .case-filters { padding: 0 24px; }
+  .case-grid { padding: 0 24px 16px; gap: 16px; }
+  .case-card { min-width: 280px; max-width: 280px; }
+}
+
+/* Proof + CTA */
+.proof-cta { background: var(--white); padding: 40px 48px 100px; text-align: center; }
+.proof-cta-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 700px; margin: 0 auto 16px; }
+.proof-cta-stat-num { font-family: var(--font-mono); font-size: clamp(24px, 3vw, 32px); font-weight: 700; color: var(--green-deep); letter-spacing: -1px; margin-bottom: 4px; }
+.proof-cta-stat-desc { font-size: 13px; color: var(--slate-500); }
+.proof-cta-note { font-size: 13px; color: var(--slate-500); font-style: italic; margin-bottom: 48px; }
+.proof-cta-card { max-width: 520px; margin: 0 auto; padding: 48px 40px; background: var(--green-ghost); border: 1px solid rgba(149,213,178,0.3); border-radius: 20px; }
+.proof-cta-card h3 { font-size: 22px; font-weight: 700; color: var(--green-deep); margin-bottom: 12px; letter-spacing: -0.5px; }
+.proof-cta-card > p { font-size: 15px; color: var(--slate-600); line-height: 1.6; margin-bottom: 24px; }
+.proof-cta-founder { display: flex; align-items: center; gap: 12px; justify-content: center; margin-top: 24px; font-size: 14px; color: var(--slate-600); }
+.proof-cta-risk { font-size: 13px; color: var(--slate-600); margin-top: 16px; }
+/* Big CTA (Chris, 10/22/2026): one huge WHITE button inside the dark case-studies section, under the guarantee line. */
+.cs-cta { margin: 40px 0 26px; }
+/* FAQ "How do I get started?" button (Chris, 10/22). A styled inline link, deliberately NOT a .btn-* class: a btn-class link would be checked as a primary "Schedule a call" CTA. */
+.faq-go { display: flex; width: fit-content; align-items: center; gap: 8px; margin: 18px 0 6px; padding: 12px 22px; border-radius: 12px; background: var(--green-deep); color: var(--white) !important; font-weight: 700; font-size: 15px; line-height: 1; text-decoration: none; box-shadow: 0 6px 16px -6px rgba(27,67,50,0.45); transition: background .2s, transform .2s; }
+.faq-list details p + .faq-go { margin-top: -6px; margin-bottom: 24px; }
+.faq-go span { transition: transform .2s; }
+.faq-go:hover { background: var(--green-dark); transform: translateY(-1px); }
+.faq-go:hover span { transform: translateX(3px); }
+.cs-cta .proof-cta-big { background: var(--white); color: var(--green-deep); display: inline-flex; align-items: center; gap: 18px; padding: 34px 64px; border-radius: 28px; font-size: clamp(26px, 3.4vw, 44px); font-weight: 800; letter-spacing: -1px; line-height: 1.1; box-shadow: 0 0 0 0 rgba(149,213,178,0), 0 24px 60px -20px rgba(149,213,178,0.35); transition: background .25s, transform .25s, box-shadow .25s; }
+.cs-cta .proof-cta-big svg { width: 0.9em; height: 0.9em; flex: none; }
+.cs-cta .proof-cta-big:hover { background: var(--green-ghost); color: var(--green-deep); transform: translateY(-4px); box-shadow: 0 0 0 6px rgba(149,213,178,0.18), 0 28px 60px -18px rgba(149,213,178,0.45); }
+
+/* FAQ */
+.faq-section { background: var(--slate-50); padding: 80px 48px; }
+.faq-header { text-align: center; max-width: 600px; margin: 0 auto 48px; }
+.faq-list { max-width: 680px; margin: 0 auto; }
+.faq-list details { border-bottom: 1px solid var(--slate-200); }
+.faq-list details:first-child { border-top: 1px solid var(--slate-200); }
+.faq-list summary { padding: 20px 0; font-size: 17px; font-weight: 600; color: var(--green-deep); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: '+'; font-size: 22px; font-weight: 400; color: var(--slate-500); flex-shrink: 0; }
+.faq-list details[open] summary::after { content: '\2212'; }
+.faq-list details p { padding: 0 0 20px; margin: 0; font-size: 15px; line-height: 1.7; color: var(--slate-500); }
+
+/* POS Ticker */
+@keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.pos-ticker { padding: 48px 0; background: var(--white); overflow: hidden; }
+.pos-ticker-label { text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--slate-500); margin-bottom: 28px; }
+.pos-ticker-track { display: flex; width: max-content; animation: ticker-scroll 30s linear infinite; }
+.pos-ticker-track:hover { animation-play-state: paused; }
+.pos-ticker-logo { height: 120px; padding: 0 48px; opacity: 0.45; filter: grayscale(100%); transition: opacity 0.3s, filter 0.3s; }
+.pos-ticker-logo:hover { opacity: 0.9; filter: grayscale(0%); }
+
+/* Brand-ticker base rules moved to styles.css */
+
+/* Service-tour structural primitives (.svc-section/.svc-eyebrow/.svc-headline/
+   .svc-sub/.svc-visual/.svc-why/.svc-link + modifiers) now live in styles.css —
+   see marketing/service-tour-style.md. Visual-mockup CSS below is homepage-specific. */
+
+/* AP invoice mockup */
+.svc-invoice { background: var(--white); border: 1px solid var(--slate-200); border-radius: 14px; box-shadow: 0 20px 50px rgba(27,67,50,0.08); text-align: left; overflow: hidden; }
+.svc-invoice-head { padding: 18px 22px; border-bottom: 1px solid var(--slate-100); background: var(--slate-50); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.svc-invoice-meta { min-width: 0; }
+.svc-invoice-id { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 1px; color: var(--slate-700); }
+.svc-invoice-vendor { font-size: 13px; color: var(--slate-500); margin-top: 2px; }
+.svc-invoice-badge { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 1px; background: var(--green-ghost); color: var(--green-deep); padding: 5px 10px; border-radius: 100px; border: 1px solid rgba(149,213,178,0.5); flex-shrink: 0; }
+.svc-invoice-row { display: grid; grid-template-columns: 1.3fr 0.9fr 0.9fr 28px; align-items: center; padding: 14px 22px; border-bottom: 1px solid var(--slate-100); font-size: 14px; gap: 8px; }
+.svc-invoice-row:last-of-type { border-bottom: none; }
+.svc-invoice-sku { font-weight: 600; color: var(--green-deep); }
+.svc-invoice-qty { font-family: var(--font-mono); font-size: 12px; color: var(--slate-600); text-align: center; }
+.svc-invoice-qty--bad { color: var(--green-dark); font-weight: 700; }
+.svc-invoice-status { display: flex; justify-content: center; }
+.svc-invoice-status svg { width: 18px; height: 18px; }
+.svc-invoice-foot { padding: 14px 22px; background: var(--slate-50); font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--green-dark); text-align: right; }
+
+/* Credit memo mockup */
+.svc-memo { background: var(--white); border: 1px solid var(--slate-200); border-radius: 14px; box-shadow: 0 20px 50px rgba(27,67,50,0.08); text-align: left; overflow: hidden; position: relative; padding-bottom: 24px; }
+.svc-memo-head { padding: 18px 22px; border-bottom: 1px solid var(--slate-100); background: var(--slate-50); }
+.svc-memo-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; }
+.svc-memo-vendor { font-size: 14px; color: var(--green-deep); font-weight: 600; margin-top: 4px; }
+.svc-memo-line { display: grid; grid-template-columns: 1fr auto; padding: 14px 22px; border-bottom: 1px solid var(--slate-100); font-size: 14px; gap: 16px; align-items: center; }
+.svc-memo-line:last-of-type { border-bottom: none; }
+.svc-memo-desc { color: var(--slate-700); }
+.svc-memo-desc small { display: block; font-size: 12px; color: var(--slate-500); margin-top: 2px; }
+.svc-memo-amt { font-family: var(--font-mono); font-weight: 700; color: var(--green-deep); }
+.svc-memo-stamp { display: inline-block; margin: 8px 22px 0 auto; font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--green-dark); border: 2px solid var(--green-dark); border-radius: 6px; padding: 6px 12px; transform: rotate(-3deg); background: var(--green-ghost); float: right; }
+
+/* Consignment visualizer */
+.svc-consign { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: stretch; text-align: left; }
+.svc-consign-pane { background: var(--white); border: 1px solid var(--slate-200); border-radius: 14px; padding: 22px; box-shadow: 0 20px 50px rgba(27,67,50,0.06); display: flex; flex-direction: column; gap: 14px; }
+.svc-consign-pane--after { background: linear-gradient(155deg, var(--white) 0%, var(--green-ghost) 100%); border-color: rgba(149,213,178,0.5); }
+.svc-consign-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; }
+
+.svc-consign-row { display: flex; flex-direction: column; gap: 8px; }
+.svc-consign-row-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.svc-consign-row-label svg { width: 12px; height: 12px; opacity: 0.75; }
+.svc-consign-row-badge { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.5px; padding: 2px 7px; border-radius: 4px; background: var(--green-deep); color: var(--white); text-transform: uppercase; margin-left: auto; font-weight: 700; }
+.svc-consign-row-badge svg { width: 9px; height: 9px; stroke-width: 3; }
+
+.svc-consign-stack { display: flex; flex-wrap: wrap; gap: 3px; min-height: 32px; align-content: flex-start; padding: 10px; border-radius: 8px; }
+.svc-consign-stack--shelves { background: rgba(27,67,50,0.04); border: 1px solid rgba(27,67,50,0.08); }
+.svc-consign-stack--bank { background: rgba(149,213,178,0.1); border: 1px dashed rgba(149,213,178,0.55); justify-content: center; align-items: center; }
+.svc-consign-stack--bank-full { background: linear-gradient(135deg, rgba(149,213,178,0.45) 0%, rgba(82,183,136,0.4) 100%); border: 1px solid rgba(82,183,136,0.55); justify-content: flex-start; align-items: flex-start; box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 4px 14px rgba(82,183,136,0.18); }
+
+.svc-consign-bill { width: 22px; height: 10px; background: var(--green-mid); border-radius: 2px; border: 1px solid var(--green-dark); }
+.svc-consign-bill--bank { background: var(--green-deep); border-color: var(--green-deep); }
+.svc-consign-bill--ghost { background: rgba(149,213,178,0.5); border-color: rgba(149,213,178,0.65); }
+
+.svc-consign-empty-text { font-family: var(--font-mono); font-size: 11px; color: var(--slate-400); font-style: italic; letter-spacing: 0.5px; }
+
+.svc-consign-headline { font-size: 15px; font-weight: 700; color: var(--green-deep); line-height: 1.3; margin-top: auto; padding-top: 4px; }
+.svc-consign-sub { font-size: 12px; color: var(--slate-500); margin-top: -8px; }
+.svc-consign-arrow { display: flex; align-items: center; justify-content: center; color: var(--green-mid); }
+.svc-consign-arrow svg { width: 28px; height: 28px; }
+@media (max-width: 640px) {
+  .svc-consign { grid-template-columns: 1fr; gap: 12px; }
+  .svc-consign-arrow { transform: rotate(90deg); padding: 4px 0; }
+}
+
+/* Check thumbnail */
+.svc-check { background: var(--white); border: 1px solid var(--slate-300); border-radius: 8px; box-shadow: 0 20px 50px rgba(27,67,50,0.1); text-align: left; padding: 24px 28px; position: relative; overflow: hidden; max-width: 440px; margin: 0 auto; }
+.svc-check::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--green-accent), var(--green-mid), var(--green-accent)); }
+.svc-check-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+.svc-check-brand { font-size: 14px; font-weight: 700; color: var(--green-deep); }
+.svc-check-brand-sub { font-family: var(--font-mono); font-size: 10px; color: var(--slate-500); margin-top: 2px; letter-spacing: 0.5px; }
+.svc-check-num { font-family: var(--font-mono); font-size: 12px; color: var(--slate-500); text-align: right; }
+.svc-check-payee-row { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
+.svc-check-payee-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--slate-500); padding-bottom: 6px; flex-shrink: 0; }
+.svc-check-payee-name { flex: 1; font-size: 17px; font-weight: 600; color: var(--green-deep); padding-bottom: 4px; border-bottom: 1px solid var(--slate-300); }
+.svc-check-amount-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
+.svc-check-amount-num { font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--green-deep); letter-spacing: -0.5px; }
+.svc-check-amount-pill { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 1px; background: var(--green-ghost); color: var(--green-deep); padding: 5px 10px; border-radius: 100px; flex-shrink: 0; }
+.svc-check-memo { font-family: var(--font-mono); font-size: 11px; color: var(--slate-500); margin-bottom: 14px; }
+.svc-check-micr { font-family: var(--font-mono); font-size: 13px; color: var(--slate-400); letter-spacing: 2px; padding-top: 12px; border-top: 1px dashed var(--slate-300); }
+
+/* ShelfiQ chat */
+.svc-chat { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.svc-chat-label { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 0 4px; }
+.svc-chat-label--user { color: rgba(255,255,255,0.55); align-self: flex-end; }
+.svc-chat-label--ai { color: var(--green-accent); align-self: flex-start; margin-top: 6px; }
+.svc-chat-msg { padding: 14px 18px; border-radius: 16px; font-size: 14.5px; line-height: 1.55; max-width: 86%; box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
+.svc-chat-msg--user { background: var(--green-accent); color: var(--green-deep); align-self: flex-end; border-bottom-right-radius: 4px; font-weight: 500; }
+.svc-chat-msg--ai { background: var(--white); color: var(--green-deep); align-self: flex-start; border-bottom-left-radius: 4px; }
+.svc-chat-msg--ai strong { color: var(--green-deep); font-family: var(--font-mono); }
+
+/* ════════════════════════════════════════════════════════════════════
+   TOUR VISUAL SCALING — bigger cards, more readable type
+   Mirrors /accounts-payable. Override block applies to desktop;
+   mobile reset at the end pulls things back.
+   ════════════════════════════════════════════════════════════════════ */
+.svc-section .svc-visual { max-width: 780px; }
+
+/* AP invoice */
+.svc-invoice-head { padding: 22px 28px; }
+.svc-invoice-id { font-size: 14px; }
+.svc-invoice-vendor { font-size: 15px; margin-top: 4px; }
+.svc-invoice-badge { font-size: 12px; padding: 6px 14px; }
+.svc-invoice-row { font-size: 17px; padding: 18px 28px; grid-template-columns: 1.3fr 0.9fr 0.9fr 32px; }
+.svc-invoice-qty { font-size: 14px; }
+.svc-invoice-status svg { width: 22px; height: 22px; }
+.svc-invoice-foot { padding: 18px 28px; font-size: 14px; }
+
+/* Credit memo */
+.svc-memo-head { padding: 22px 28px; }
+.svc-memo-title { font-size: 13px; }
+.svc-memo-vendor { font-size: 17px; margin-top: 4px; }
+.svc-memo-line { font-size: 17px; padding: 18px 28px; }
+.svc-memo-desc small { font-size: 13px; margin-top: 3px; }
+.svc-memo-amt { font-size: 17px; }
+.svc-memo-stamp { font-size: 16px; padding: 8px 16px; margin: 12px 28px 0 auto; }
+
+/* Consignment visualizer */
+.svc-consign-pane { padding: 28px; gap: 18px; }
+.svc-consign-label { font-size: 12px; }
+.svc-consign-row { gap: 10px; }
+.svc-consign-row-label { font-size: 11px; gap: 8px; }
+.svc-consign-row-label svg { width: 14px; height: 14px; }
+.svc-consign-row-badge { font-size: 10px; padding: 3px 8px; }
+.svc-consign-row-badge svg { width: 10px; height: 10px; }
+.svc-consign-stack { min-height: 42px; padding: 12px; gap: 4px; }
+.svc-consign-bill { width: 26px; height: 12px; }
+.svc-consign-empty-text { font-size: 13px; }
+.svc-consign-headline { font-size: 18px; padding-top: 6px; }
+.svc-consign-sub { font-size: 13px; }
+.svc-consign-arrow svg { width: 36px; height: 36px; }
+
+/* Check thumbnail */
+.svc-check { max-width: 580px; padding: 38px 40px; }
+.svc-check-brand { font-size: 17px; }
+.svc-check-brand-sub { font-size: 12px; }
+.svc-check-num { font-size: 14px; }
+.svc-check-payee-label { font-size: 12px; }
+.svc-check-payee-name { font-size: 22px; }
+.svc-check-amount-num { font-size: 30px; }
+.svc-check-amount-pill { font-size: 13px; padding: 7px 14px; }
+.svc-check-memo { font-size: 13px; }
+.svc-check-micr { font-size: 15px; letter-spacing: 2.5px; padding-top: 16px; }
+
+/* ShelfiQ chat */
+.svc-chat { max-width: 620px; gap: 10px; }
+.svc-chat-label { font-size: 12px; }
+.svc-chat-msg { font-size: 17px; padding: 18px 22px; border-radius: 20px; line-height: 1.55; }
+
+/* Mobile rules for homepage-specific visual mockups
+   (structural .svc-section / .svc-headline mobile rules live in styles.css) */
+@media (max-width: 700px) {
+  .svc-section .svc-visual { max-width: 100%; }
+  .svc-check, .svc-chat { max-width: 100%; }
+
+  .svc-invoice-row { grid-template-columns: 1.1fr 0.8fr 0.8fr 24px; padding: 12px 16px; font-size: 15px; }
+  .svc-invoice-head, .svc-invoice-foot { padding: 14px 16px; }
+  .svc-invoice-foot { font-size: 13px; }
+
+  .svc-memo-head, .svc-memo-line { padding: 12px 16px; font-size: 15px; }
+  .svc-memo-amt { font-size: 15px; }
+  .svc-memo-stamp { margin: 8px 16px 0 auto; font-size: 14px; }
+
+  .svc-consign-pane { padding: 20px; gap: 14px; }
+  .svc-consign-headline { font-size: 16px; }
+  .svc-consign-bill { width: 22px; height: 10px; }
+
+  .svc-check { padding: 24px 22px; }
+  .svc-check-amount-num { font-size: 24px; }
+  .svc-check-payee-name { font-size: 18px; }
+  .svc-check-micr { font-size: 13px; letter-spacing: 2px; }
+
+  .svc-chat-msg { font-size: 15.5px; padding: 14px 18px; border-radius: 16px; }
+}
+
+
+/* ── Profit map — system at-a-glance overview (dark) ── */
+.profit-map { background: var(--green-deep); color: var(--white); padding: 120px 48px; position: relative; overflow: hidden; }
+.profit-map::before { content: ''; position: absolute; top: -200px; left: -180px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(149,213,178,0.10), transparent 70%); pointer-events: none; }
+.profit-map::after { content: ''; position: absolute; bottom: -220px; right: -180px; width: 520px; height: 520px; background: radial-gradient(circle, rgba(149,213,178,0.07), transparent 70%); pointer-events: none; }
+.profit-map-inner { max-width: 1140px; margin: 0 auto; position: relative; text-align: center; }
+.pm-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--green-accent); margin-bottom: 24px; }
+.pm-eyebrow::before { content: ''; width: 24px; height: 2px; border-radius: 2px; background: var(--green-accent); }
+.pm-headline { font-size: clamp(32px, 5vw, 52px); font-weight: 700; line-height: 1.08; letter-spacing: -1.5px; color: var(--white); margin: 0 auto 20px; max-width: 760px; }
+.pm-sub { font-size: clamp(16px, 1.5vw, 19px); line-height: 1.55; color: rgba(255,255,255,0.75); margin: 0 auto; max-width: 620px; }
+.pm-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 56px; }
+.pm-card { flex: 1 1 210px; max-width: 250px; min-width: 200px; display: flex; flex-direction: column; gap: 14px; text-align: left; text-decoration: none; color: inherit; padding: 30px 26px; border-radius: 18px; background: rgba(255,255,255,0.045); border: 1px solid rgba(149,213,178,0.18); transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s, border-color 0.3s, background 0.3s, opacity 0.3s; }
+.pm-card:hover { transform: translateY(-6px); border-color: rgba(149,213,178,0.55); background: rgba(255,255,255,0.075); box-shadow: 0 18px 40px rgba(0,0,0,0.28); }
+.pm-card:focus-visible { outline: 2px solid var(--green-accent); outline-offset: 3px; }
+.pm-icon { width: 50px; height: 50px; border-radius: 13px; background: rgba(149,213,178,0.12); border: 1px solid rgba(149,213,178,0.22); display: flex; align-items: center; justify-content: center; align-self: center; }
+.pm-icon svg { width: 26px; height: 26px; stroke: var(--green-accent); }
+.pm-name { font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -0.3px; color: var(--white); min-height: 2.5em; text-align: center; }
+.pm-what { font-size: 14px; line-height: 1.55; color: rgba(255,255,255,0.72); min-height: 6.2em; }
+.pm-profit { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--green-accent); }
+.pm-profit svg { width: 16px; height: 16px; stroke: var(--green-accent); flex-shrink: 0; margin-top: 1px; }
+@media (max-width: 700px) {
+  .profit-map { padding: 72px 24px; }
+  .pm-grid { gap: 14px; margin-top: 40px; }
+  .pm-card { flex: 1 1 100%; max-width: 420px; padding: 24px 22px; gap: 12px; }
+  .pm-name, .pm-what { min-height: 0; }
+}
+
+/* Footer 5-col */
+.footer-top { grid-template-columns: 2fr 1fr 1fr 1fr 1fr; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero { padding: 110px 24px 40px; overflow: visible; min-height: auto; }
+  .hero-grid-lines { width: 100%; }
+  .hero-split { flex-direction: column; gap: 24px; }
+  .hero-content { text-align: center; }
+  .hero h1 { margin-bottom: 16px; }
+  .hero-actions { flex-direction: column; justify-content: center; }
+  .hero-trust { justify-content: center; }
+  .hero-rotator { letter-spacing: -1px; }
+  .uc-section { padding: 60px 24px; }
+  .proof-cta { padding: 24px 24px 60px; }
+  .proof-cta-stats { grid-template-columns: 1fr; gap: 20px; }
+  .proof-cta-card { padding: 32px 24px; }
+  .cs-cta .proof-cta-big { padding: 24px 26px; gap: 10px; border-radius: 24px; font-size: 22px; letter-spacing: -0.5px; white-space: nowrap; }
+  .faq-section { padding: 60px 24px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .pos-ticker-logo { height: 72px; padding: 0 32px; }
+}
+/* Case-grid mobile-only "See all" link (default hidden; flips on at ≤700px) */
+.case-grid-mobile-foot { display: none; }
+
+/* ── Mobile collapse pattern (pure CSS, no JS) ──
+   Desktop: trigger hidden via display:contents on label, body always visible.
+   Mobile: trigger visible as toggle, body hidden until checkbox checked. */
+.m-collapse-cb { position: absolute; opacity: 0; pointer-events: none; height: 0; width: 0; }
+/* Desktop default: trigger hidden (calc / trust pill text revealed only on mobile). */
+.m-collapse-trigger { display: none; }
+.m-collapse-body { display: block; }   /* desktop: always visible */
+.uc-mobile-fallback-cta { display: none; }
+
+@media (max-width: 700px) {
+  .m-collapse-body { display: none; }
+  .m-collapse-cb:checked ~ .m-collapse-body { display: block; }
+  /* Reveal-class fallback: when expanded, force opacity:1 (IO won't have triggered) */
+  .m-collapse-cb:checked ~ .m-collapse-body .reveal {
+    opacity: 1 !important; transform: none !important;
+  }
+
+  /* Calc / trust trigger — pill button */
+  .uc-section .m-collapse-trigger,
+  .trust-signals-section .m-collapse-trigger {
+    display: inline-flex; cursor: pointer;
+    align-items: center; justify-content: center; gap: 8px;
+    margin: 8px auto 0;
+    padding: 14px 28px;
+    background: var(--green-deep); color: var(--white);
+    border-radius: 12px;
+    font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  /* Pill trigger arrow — flips ↓/↑ on expand */
+  .uc-section .m-collapse-trigger::after,
+  .trust-signals-section .m-collapse-trigger::after {
+    content: '↓';
+    font-size: 16px;
+    line-height: 1;
+  }
+  .uc-section .m-collapse-cb:checked ~ .m-collapse-trigger::after,
+  .trust-signals-section .m-collapse-cb:checked ~ .m-collapse-trigger::after {
+    content: '↑';
+  }
+  /* Padding between pill trigger and revealed body so content doesn't touch the button */
+  .uc-section .m-collapse-cb:checked ~ .m-collapse-body,
+  .trust-signals-section .m-collapse-cb:checked ~ .m-collapse-body {
+    margin-top: 28px;
+  }
+  /* Center the pill in its section */
+  .uc-section, .trust-signals-section { text-align: center; }
+  .uc-section .m-collapse-body,
+  .trust-signals-section .m-collapse-body { text-align: left; }
+
+  /* Calc fallback CTA — visible only when calc is collapsed */
+  .uc-mobile-fallback-cta { display: none; }
+  .uc-section .m-collapse-cb:not(:checked) ~ .uc-mobile-fallback-cta {
+    display: flex; justify-content: center; padding: 20px 24px 0; margin: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Calm-it-down mobile pass — drop secondary sections, flatten backgrounds, cap case-grid */
+
+  /* Drop sections that don't earn their scroll on mobile */
+  .pos-ticker { display: none; }
+
+  /* Flatten background alternation — calc + FAQ all white */
+  .uc-section,
+  .faq-section { background: var(--white); }
+
+  /* Suppress decorative radial gradients — bleed off-screen anyway, save paint cost */
+  .hero-bg-gradient, .hero-bg-gradient-2 { display: none; }
+
+  /* Case-studies horizontal scroll: fade right edge to hint at swipeable content */
+  .case-grid {
+    -webkit-mask-image: linear-gradient(to right, black 88%, transparent);
+    mask-image: linear-gradient(to right, black 88%, transparent);
+  }
+
+  /* Cap case-grid to first 6 cards on mobile + show "See all" link, hide filter pills */
+  .case-filters { display: none; }
+  .case-card:nth-child(n+7) { display: none; }
+  .case-grid-mobile-foot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 24px 0;
+    margin: 0;
+  }
+  .case-grid-mobile-foot a {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--green-deep);
+    text-decoration: none;
+    border-bottom: 1px solid var(--green-mid);
+    padding-bottom: 1px;
+  }
+}
+@media (max-width: 600px) {
+  .footer-top { grid-template-columns: 1fr; }
+  .pos-ticker-logo { height: 48px; padding: 0 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .hero h1, .hero-actions, .hero-founder-credit, .hero-trust,
+  .hero-bg-gradient, .hero-bg-gradient-2, .hero-rotator { animation: none; opacity: 1; transform: none; transition: none; }
+  .pos-ticker-track { animation: none; }
+  .hero-rotator-slide { animation: none !important; opacity: 0 !important; transform: none !important; }
+  .hero-rotator-slide:first-child { opacity: 1 !important; position: relative !important; inset: auto !important; }
+  .hero-rotator-ghost { display: none !important; }
+}
+.hero-static { font-size: clamp(34px, 5.4vw, 66px); max-width: 17ch; margin-left: auto; margin-right: auto; }
+.hero-static-hl { color: var(--green-mid); }
+.hero-static, .h-head h2, .h-pivot, .h-guar h2, .section-title { text-wrap: balance; }
+/* Hero "watch the 60-second video" (10/25/2026): scrolls to #watch and plays the featured card */
+.hm-watch { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 6px 14px 6px 6px; border: 1px solid var(--green-accent); border-radius: 999px; background: var(--white); color: var(--green-deep); font: 600 14px/1 var(--font-display); cursor: pointer; box-shadow: 0 6px 18px -8px rgba(27,67,50,0.35); transition: transform .25s cubic-bezier(0.22,1,0.36,1), box-shadow .25s; animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.5s both; }
+.hm-watch:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(27,67,50,0.45); }
+.hm-watch-play { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--green-deep); }
+.hm-watch-play svg { width: 14px; height: 14px; fill: var(--white); margin-left: 2px; }
+.hm-watch-len { font-family: var(--font-mono); font-size: 12px; color: var(--slate-500); font-weight: 400; }
+@media (prefers-reduced-motion: reduce) { .hm-watch { animation: none; } }
+.hm-vbox { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(8,24,17,0.82); }
+.hm-vbox.open { display: flex; }
+.hm-vbox-frame { position: relative; width: min(960px, 100%); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0b1f16; box-shadow: 0 30px 70px -28px rgba(27,67,50,0.6); }
+.hm-vbox-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.hm-vbox-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--white); color: var(--green-deep); font: 700 22px/1 var(--font-sans); cursor: pointer; }
+
+/* ===== HERO v2 — motion hero (10/18/2026) ===== */
+.hero--motion { min-height: 100vh; padding: 112px 48px 64px; overflow-x: clip; }
+.hero--motion .hero-split { gap: 56px; }
+.hero--motion .hero-content { flex: 0 1 520px; text-align: left; }
+:root { --display-size: clamp(40px, 5.6vw, 76px); } /* the hero H1 size; the trust heading, testimonial quotes and the guarantee line share it (Chris, 10/22) */
+.hm-h1 { font-size: var(--display-size) !important; line-height: 0.98 !important; letter-spacing: -2.5px !important; margin-bottom: 22px !important; text-wrap: balance; }
+.hm-h1 em { font-style: normal; color: var(--green-mid); }
+.hm-sub { font-size: 19px; line-height: 1.5; color: var(--slate-600); max-width: 460px; margin: 0 0 28px; animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.3s both; }
+.hm-guar { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 7px 14px 7px 10px; border-radius: 999px; background: var(--green-ghost); border: 1px solid var(--green-light); font-size: 13px; font-weight: 600; color: var(--green-dark); animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.5s both; }
+.hm-guar svg { flex: none; }
+.hero--motion .hero-trust { justify-content: flex-start; }
+
+/* stage: one card per side, one motion (10/22/2026) */
+.hm-stage { flex: 1 1 520px; max-width: 540px; position: relative; animation: fadeUp 1s cubic-bezier(0.22,1,0.36,1) 0.35s both; }
+.hm-glow { position: absolute; inset: -40px; background: radial-gradient(60% 60% at 60% 45%, rgba(64,145,108,0.35), rgba(64,145,108,0) 70%); filter: blur(10px); pointer-events: none; }
+.hm-card { position: relative; overflow: hidden; background: #0f2a1f; border-radius: 24px; padding: 30px 32px 32px; color: #e6f4ea; box-shadow: 0 40px 90px rgba(27,67,50,0.35), 0 0 0 2px rgba(248,113,113,0.55) inset; transition: box-shadow .5s; }
+.hm-card.done { box-shadow: 0 40px 90px rgba(27,67,50,0.45), 0 0 0 3px var(--green-accent) inset, 0 0 80px rgba(149,213,178,0.35); }
+.hm-card-top { font-size: 15px; font-weight: 600; color: rgba(230,244,234,0.7); }
+.hm-card-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: clamp(44px, 6vw, 68px); font-weight: 700; letter-spacing: -2px; line-height: 1.05; margin: 18px 0 24px; color: #fff; transition: color .5s; }
+.hm-card.done .hm-card-num { color: var(--green-accent); }
+.hm-status { display: grid; }
+.hm-status > span { grid-area: 1 / 1; justify-self: start; font-size: clamp(34px, 4.6vw, 54px); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1; padding: 12px 22px; border-radius: 14px; transition: opacity .3s, transform .45s cubic-bezier(0.34,1.56,0.64,1); }
+.hm-late { background: #dc2626; color: #fff; box-shadow: 0 10px 30px rgba(220,38,38,0.45); animation: hmThrob 1.1s ease-in-out infinite; }
+.hm-paid { font-size: clamp(46px, 6.4vw, 80px) !important; padding: 10px 30px !important; background: var(--green-accent); color: #0f2a1f; box-shadow: 0 10px 34px rgba(149,213,178,0.5); opacity: 0; transform: rotate(-6deg) scale(2.4); }
+.hm-card.done .hm-late { opacity: 0; transform: scale(0.8); animation: none; }
+.hm-card.show-store .hm-paid { font-size: clamp(40px, 5vw, 62px) !important; }
+.hm-card.done .hm-paid { opacity: 1; transform: rotate(-4deg) scale(1); }
+@keyframes hmThrob { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.hm-caption { text-align: center; font-size: 11px; color: var(--slate-400); margin-top: 14px; }
+
+/* side switch */
+.hero--motion[data-persona="brand"] .show-store, .hero--motion[data-persona="store"] .show-brand { display: none !important; }
+.hero--motion .hero-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 22px; }
+.hm-more { display: inline-flex; align-items: center; gap: 8px; padding: 15px 6px; font-size: 16px; font-weight: 700; color: var(--green-deep); text-decoration: none; transition: gap .25s; }
+.hm-more:hover { gap: 13px; }
+.hero--motion .hm-sub { min-height: 3em; font-size: 22px; max-width: 480px; }
+
+@media (max-width: 900px) {
+  .hero--motion { padding: 104px 16px 40px; overflow-x: clip; }
+  .hm-glow { inset: -20px 0; }
+  .hero--motion .hero-split { flex-direction: column; gap: 36px; }
+  .hero--motion .hero-content { text-align: center; flex: none; }
+  .hm-sub { margin: 0 auto 24px; font-size: 17px; }
+  .hero--motion .hero-trust { justify-content: center; }
+  .hero--motion .hero-actions { flex-direction: column; align-items: center; gap: 4px; }
+  .hero--motion .hm-sub { min-height: 0; }
+  .hm-stage { width: 100%; flex: none; }
+  .hm-card { padding: 24px 22px 22px; }
+  .hm-card-top { font-size: 13px; }
+  .hm-status > span { padding: 10px 16px; }
+  .hero--motion .hm-sub { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-status > span, .hm-card-num, .hm-card { transition: none !important; animation: none !important; }
+}
+</style>
+<noscript><style>.reveal,.hero h1,.hero-actions,.hero-founder-credit,.hero-trust{opacity:1;transform:none;transition:none;animation:none;}</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "ShelfSpace",
+  "url": "https://shelfspace.pro",
+  "image": "https://shelfspace.pro/favicon.svg",
+  "description": "Collections and accounts receivable software for cannabis brands: invoices go out in the brand's name with a Pay Now link, past-due dispensaries get reminders, AI collection calls, payment plans and final notice letters, synced with QuickBooks and matched to Metrc. ShelfSpace also runs accounts payable, consignment settlements and vendor credit recovery for dispensaries.",
+  "areaServed": "US",
+  "serviceType": ["Cannabis collections software", "Accounts receivable and collections", "Accounts payable", "Consignment settlement", "Vendor credit recovery"],
+  "provider": { "@type": "Organization", "name": "ShelfSpace", "url": "https://shelfspace.pro" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you collect my money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The same way a great AR department would, in your name. Every open invoice goes out with a one-click Pay Now link. Then every past-due store gets a steady schedule of reminders until it pays, plus a polite phone call or a one-page final notice for the old ones. We answer the store replies, and your reps get a list every Monday of who owes what. You never chase an invoice again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do stores pay me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From the Pay Now link in the email: an ACH bank transfer or a digital check, straight from the store's own bank account. No login and no card fees. A store that can't pay it all at once can set up an interest-free payment plan. The money goes straight to you. We never hold it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A flat monthly price set by the size of your brand, never a cut of what we collect. We quote it on a 30-minute call, after we've looked at your past-due invoices. Your first 30 days are free, with no contract. And we guarantee to reduce your outstanding AR by 25%, or it's free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How hard is it to get started?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not hard at all. Simply upload an invoice and click “Collect”. That's it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the next steps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Book a 30-minute call with Chris. We'll look at your past-due invoices together, show you what's collectable, and give you a price. If it's a fit, you upload an invoice, click “Collect”, and we take it from there. Book the call →"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "ShelfSpace services for cannabis brands and dispensaries",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Cannabis Collections",
+      "url": "https://shelfspace.pro/accounts-receivable"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Collections",
+      "url": "https://shelfspace.pro/collections"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI Collection Calls",
+      "url": "https://shelfspace.pro/ai-calls"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Payment Plans",
+      "url": "https://shelfspace.pro/payment-plans"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Final Notice Letters",
+      "url": "https://shelfspace.pro/final-notice"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Accounts Payable",
+      "url": "https://shelfspace.pro/accounts-payable"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Credit Recovery",
+      "url": "https://shelfspace.pro/credit-recovery"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Consignment",
+      "url": "https://shelfspace.pro/consignment"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Vendor Payments",
+      "url": "https://shelfspace.pro/checks"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "ShelfiQ",
+      "url": "https://shelfspace.pro/shelfiq"
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H2LBJT03WE"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H2LBJT03WE');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoObject","name":"ShelfSpace Final Notice Letters: One Page, Your Letterhead","description":"When an invoice is badly late, send a one-page letter: your words, a pay-by date and a scan-to-pay code.","thumbnailUrl":["https://i.ytimg.com/vi/h2BXg_DM-G8/maxresdefault.jpg?v=20261029"],"uploadDate":"2026-10-21","duration":"PT3M36S","embedUrl":"https://www.youtube-nocookie.com/embed/h2BXg_DM-G8","contentUrl":"https://www.youtube.com/watch?v=h2BXg_DM-G8","url":"https://shelfspace.pro/tutorials/final-notice"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoObject","name":"ShelfSpace: Get Your Unpaid Invoices Paid","description":"Load an invoice, pick how we reach the store, and the money lands in your bank. We don't take a cut.","thumbnailUrl":["https://i.ytimg.com/vi/rCu5tQu_FGo/maxresdefault.jpg?v=20261029"],"uploadDate":"2026-10-25","duration":"PT1M7S","embedUrl":"https://www.youtube-nocookie.com/embed/rCu5tQu_FGo","contentUrl":"https://www.youtube.com/watch?v=rCu5tQu_FGo","url":"https://shelfspace.pro/tutorials/shelfspace-hype"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoObject","name":"ShelfSpace Payment Plans: 0% Plans on Wholesale Invoices","description":"The store sets it up from their payment link, you approve it, and every payment runs on schedule.","thumbnailUrl":["https://i.ytimg.com/vi/u72gyYuJwzw/maxresdefault.jpg?v=20261029"],"uploadDate":"2026-10-20","duration":"PT2M26S","embedUrl":"https://www.youtube-nocookie.com/embed/u72gyYuJwzw","contentUrl":"https://www.youtube.com/watch?v=u72gyYuJwzw","url":"https://shelfspace.pro/tutorials/payment-plans"}
+</script>
+<style>
+/* ===== WHAT WE FIND v2 ===== */
+.cs-v2 { background: radial-gradient(ellipse at 50% 0%, #2d6a4f 0%, #1b4332 45%, #0f2a1f 100%); padding: 104px 0 72px; position: relative; overflow: hidden; }
+.cs-v2::before { content: ''; position: absolute; inset: 0; opacity: 0.05; background-image: linear-gradient(#95d5b2 1px, transparent 1px), linear-gradient(90deg, #95d5b2 1px, transparent 1px); background-size: 80px 80px; pointer-events: none; }
+.cs-v2 > * { position: relative; }
+.cs-v2 .case-studies-header h2 { color: #fff; font-size: clamp(32px, 4.4vw, 52px); letter-spacing: -1.8px; }
+.cs-v2 .case-studies-header .case-studies-lead { color: #fff; font-weight: 700; font-size: var(--display-size); line-height: 1.04; letter-spacing: -0.033em; max-width: 1100px; text-wrap: balance; }
+.cs-v2 .case-studies-header .case-studies-lead strong { color: var(--green-accent); }
+.cs-v2 .case-studies-header .case-studies-lead em { font-style: normal; color: var(--green-accent); }
+.cs-v2 .case-studies-header p { color: rgba(255,255,255,0.45); font-size: 13px; }
+.cs-stats { max-width: 1280px; margin: -8px auto 56px; padding: 0 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cs-stat { position: relative; border-radius: 24px; padding: 44px 36px 38px; min-height: 280px; background: rgba(255,255,255,0.06); border: 1px solid rgba(149,213,178,0.18); overflow: hidden; }
+.cs-stat::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--c, #95d5b2); }
+.cs-stat::after { content: ''; position: absolute; right: -80px; top: -80px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, var(--c, #95d5b2), transparent 70%); opacity: 0.22; animation: csGlow 4s ease-in-out infinite; }
+.cs-stat--credit { --c: #f6c453; } .cs-stat--credit::after { animation-delay: -1.3s; }
+.cs-stat--ops { --c: #c4b5fd; } .cs-stat--ops::after { animation-delay: -2.6s; }
+.cs-stat--brand { --c: #5eead4; }
+@keyframes csGlow { 0%,100% { transform: scale(0.85); opacity: 0.15; } 50% { transform: scale(1.15); opacity: 0.32; } }
+.cs-stat-n { font-family: var(--font-mono); font-size: clamp(44px, 4vw, 64px); white-space: nowrap; font-weight: 700; color: #fff; letter-spacing: -1.5px; line-height: 1; font-variant-numeric: tabular-nums; }
+.cs-stat-n small { font-size: 0.45em; color: rgba(255,255,255,0.6); letter-spacing: 0; }
+.cs-stat-l { margin-top: 18px; font-size: 18px; line-height: 1.45; color: rgba(255,255,255,0.68); }
+a.cs-stat { display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform .3s cubic-bezier(0.22,1,0.36,1), border-color .3s, background .3s, box-shadow .3s; }
+a.cs-stat:hover { transform: translateY(-4px); background: rgba(255,255,255,0.09); border-color: rgba(149,213,178,0.4); box-shadow: 0 18px 40px -16px rgba(27,67,50,0.6); }
+a.cs-stat:focus-visible { outline: 2px solid var(--green-accent); outline-offset: 3px; }
+.cs-stat-go { margin-top: auto; padding-top: 22px; font-size: 16px; font-weight: 600; color: var(--c, #95d5b2); }
+.cs-stat-go span { display: inline-block; transition: transform .3s; }
+a.cs-stat:hover .cs-stat-go span { transform: translateX(4px); }
+.cs-v2 .case-filter { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.16); color: rgba(255,255,255,0.75); }
+.cs-v2 .case-filter:hover { border-color: var(--green-accent); color: #fff; }
+.cs-v2 .case-filter.active { background: var(--green-accent); border-color: var(--green-accent); color: var(--green-deep); font-weight: 700; }
+.cs-v2 .case-grid { padding-top: 14px; padding-bottom: 28px; }
+.case-grid.is-fit { justify-content: center; }
+.cs-v2 .case-card { --c: #40916c; position: relative; border: 0; border-radius: 18px; padding: 30px 26px 24px; box-shadow: 0 18px 40px rgba(0,0,0,0.28); overflow: hidden; }
+.cs-v2 .case-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--c); }
+.cs-v2 .case-card:hover { transform: translateY(-8px) rotate(-0.4deg); box-shadow: 0 30px 60px rgba(0,0,0,0.38), 0 0 0 3px var(--c); }
+.cs-v2 .case-card[data-category="brands"] { --c: #0d9488; }
+.cs-v2 .case-card[data-category="consignment"] { --c: #2563eb; }
+.cs-v2 .case-card[data-category="credit-recovery"] { --c: #d97706; }
+.cs-v2 .case-card[data-category="operations"] { --c: #7c3aed; }
+.cs-v2 .case-amount { color: var(--c); font-size: clamp(28px, 2.6vw, 34px); }
+.cs-v2 .case-card[data-category="accounts-payable"] .case-amount { color: var(--green-deep); }
+.cs-v2 .case-arrow { background: rgba(255,255,255,0.95); border: 0; }
+.cs-v2 .case-grid-mobile-foot a { color: var(--green-accent); }
+
+/* ===== WATCH IT WORK v2 ===== */
+.vf-band { background: var(--slate-50); padding: 104px 0 80px; overflow: hidden; }
+.vf-inner { max-width: 1180px; margin: 0 auto; padding: 0 48px; }
+.vf-head { text-align: center; max-width: 760px; margin: 0 auto 44px; }
+.vf-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--green-dark); margin-bottom: 16px; }
+.vf-rec { width: 10px; height: 10px; border-radius: 50%; background: #dc2626; animation: vfRec 1.4s ease-in-out infinite; }
+@keyframes vfRec { 0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(220,38,38,0.5); } 50% { opacity: 0.55; box-shadow: 0 0 0 7px rgba(220,38,38,0); } }
+.vf-head h2 { font-size: var(--display-size); font-weight: 700; color: var(--green-deep); letter-spacing: -0.033em; line-height: 1.02; margin: 0 0 16px; }
+.vf-head h2 em { font-style: normal; color: var(--green-mid); }
+.vf-head p { font-size: 18px; color: var(--slate-600); margin: 0; }
+.vf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.vf-card { display: flex; flex-direction: column; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 16px 40px -18px rgba(27,67,50,0.4); transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s; }
+.vf-card:hover { transform: translateY(-5px); box-shadow: 0 28px 56px -22px rgba(27,67,50,0.55); }
+.vf-card--1 { grid-column: 1 / -1; flex-direction: row; }
+.vf-card--1 .vf-thumb { width: 62%; flex: none; }
+.vf-card--1 .vf-body { justify-content: center; }
+.vf-card--1 .vf-body p { flex: none; }
+/* side cards stack thumb-over-text: the thumbnails carry their title text edge to edge, so any non-16:9 crop cuts it off */
+.vf-card--2 .vf-body, .vf-card--3 .vf-body { padding: 18px 22px 20px; gap: 6px; }
+.vf-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; margin: 0; cursor: pointer; background: #0f2a1f; overflow: hidden; text-transform: none; }
+.vf-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+.vf-card:hover .vf-thumb img { transform: scale(1.05); }
+.vf-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,28,17,0.45), rgba(8,28,17,0) 50%); pointer-events: none; }
+.vf-thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 4; }
+.vf-tag { position: absolute; top: 14px; right: 14px; z-index: 2; background: var(--green-accent); color: var(--green-deep); font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 5px 11px; border-radius: 999px; }
+.vf-len { position: absolute; bottom: 12px; right: 12px; z-index: 2; background: rgba(8,28,17,0.85); color: #fff; font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-radius: 7px; }
+.vf-play { position: absolute; left: 50%; top: 50%; z-index: 3; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: rgba(255,255,255,0.96); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.35); animation: vfPulse 2.2s ease-out infinite; transition: transform .25s; }
+.vf-play svg { width: 30px; height: 30px; fill: var(--green-deep); margin-left: 4px; }
+.vf-card--2 .vf-play, .vf-card--3 .vf-play { width: 54px; height: 54px; margin: -27px 0 0 -27px; }
+.vf-card--2 .vf-play svg, .vf-card--3 .vf-play svg { width: 22px; height: 22px; }
+.vf-card:hover .vf-play { transform: scale(1.12); }
+@keyframes vfPulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.6), 0 10px 30px rgba(0,0,0,0.35); } 100% { box-shadow: 0 0 0 22px rgba(255,255,255,0), 0 10px 30px rgba(0,0,0,0.35); } }
+.vf-thumb.playing .vf-play, .vf-thumb.playing .vf-tag, .vf-thumb.playing .vf-len { display: none; }
+.vf-body { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 24px; text-decoration: none; flex: 1; }
+.vf-card--1 .vf-body { padding: 30px 36px; }
+.vf-body h3 { font-size: 1.12rem; color: var(--green-deep); margin: 0; line-height: 1.3; letter-spacing: -0.2px; }
+.vf-card--1 .vf-body h3 { font-size: 1.55rem; letter-spacing: -0.6px; }
+.vf-body p { font-size: .92rem; color: var(--slate-500); margin: 0; line-height: 1.5; flex: 1; }
+.vf-card--1 .vf-body p { font-size: 1.02rem; }
+.vf-cta { color: var(--green-mid); font-weight: 700; font-size: .88rem; display: inline-flex; align-items: center; gap: 6px; transition: gap .2s; }
+.vf-body:hover .vf-cta { gap: 10px; }
+
+.vm { margin-top: 64px; }
+.vm-label { text-align: center; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--slate-500); margin-bottom: 18px; }
+.vm-row { overflow: hidden; padding: 8px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.vm-track { display: flex; gap: 16px; width: max-content; animation: vmScroll 120s linear infinite; }
+.vm-row--b .vm-track { animation-direction: reverse; animation-duration: 135s; }
+.vm-row:hover .vm-track { animation-play-state: paused; }
+@keyframes vmScroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 8px)); } }
+.vm-tile { flex: none; width: 236px; text-decoration: none; display: block; }
+.vm-img { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0f2a1f; box-shadow: 0 8px 20px -10px rgba(27,67,50,0.45); transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s; }
+.vm-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vm-tile:hover .vm-img { transform: translateY(-4px) scale(1.03); box-shadow: 0 16px 30px -12px rgba(27,67,50,0.6); }
+.vm-len { position: absolute; right: 7px; bottom: 7px; background: rgba(8,28,17,0.85); color: #fff; font-family: var(--font-mono); font-size: 10px; padding: 2px 6px; border-radius: 5px; }
+.vm-pl { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: rgba(255,255,255,0.92); display: grid; place-items: center; opacity: 0; transform: scale(0.7); transition: all .2s; }
+.vm-pl svg { width: 16px; height: 16px; fill: var(--green-deep); margin-left: 2px; }
+.vm-tile:hover .vm-pl { opacity: 1; transform: none; }
+.vm-t { display: block; margin-top: 9px; font-size: 13px; font-weight: 600; color: var(--green-deep); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vf-foot { text-align: center; margin-top: 34px; }
+.vf-foot a { display: inline-flex; align-items: center; gap: 8px; background: var(--green-deep); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; padding: 14px 24px; border-radius: 12px; transition: gap .2s, background .2s; }
+.vf-foot a:hover { gap: 12px; background: var(--green-dark); }
+
+@media (max-width: 900px) {
+  .cs-v2 { padding: 72px 0 48px; }
+  .cs-stats { grid-template-columns: 1fr; padding: 0 20px; gap: 12px; margin-bottom: 32px; }
+  .cs-stat { padding: 30px 26px 26px; min-height: 0; }
+  .cs-stat-n { font-size: 56px; }
+  .cs-stat-l { font-size: 16px; }
+  .vf-band { padding: 72px 0 56px; }
+  .vf-inner { padding: 0 20px; }
+  .vf-grid { grid-template-columns: 1fr; }
+  .vf-card--1 { grid-column: auto; flex-direction: column; }
+  .vf-card--1 .vf-thumb { width: 100%; }
+  .vf-card--1 .vf-body { padding: 22px 22px 24px; }
+  .vf-card--1 .vf-body h3 { font-size: 1.3rem; }
+  .vm { margin-top: 44px; }
+  .vm-tile { width: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vm-track, .vf-play, .vf-rec, .cs-stat::after { animation: none; }
+  .vm-row { overflow-x: auto; }
+}
+</style>
+<script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/><polyline points="5,7 12,3 19,7"/><polyline points="3,13 5,7 7,13"/><polyline points="17,13 19,7 21,13"/><path d="M3 13a2 2 0 0 0 4 0"/><path d="M17 13a2 2 0 0 0 4 0"/></svg></div>
+    <span class="nav-logo-text">ShelfSpace<sup class="nav-logo-tm">™</sup></span>
+  </a>
+  <ul class="nav-links">
+    <li class="nav-dropdown"><a href="/custom-software" class="nav-dropdown-toggle">What we build <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="nav-dropdown-menu nav-dd-build"><a href="/custom-software">Custom software</a><a href="/integrations">Integrations</a><a href="/expenses">Expenses</a><a href="/payments">Payments</a><a href="/connect-your-ai">Connect your AI</a><a href="/security">Security</a></div></li>
+    <li class="nav-dropdown"><a href="/cannabis" class="nav-dropdown-toggle active">Industries <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="nav-dropdown-menu nav-dd-ind"><a href="/cannabis" class="active">Cannabis</a><span class="nav-dropdown-header">For cannabis brands</span><a href="/accounts-receivable">AR overview</a><a href="/collections">Collections</a><a href="/ai-calls">AI Calls</a><a href="/payment-plans">Payment Plans</a><a href="/promise-to-pay">Promise to Pay</a><a href="/final-notice">Final Notice</a><a href="/ar-aging">AR Aging</a><a href="/rep-management">Rep Management</a><a href="/quickbooks">QuickBooks</a><span class="nav-dropdown-header">For dispensaries</span><a href="/accounts-payable">Accounts payable</a><a href="/consignment">Consignment</a><a href="/credit-recovery">Credit Recovery</a><a href="/shelfverify">ShelfVerify</a></div></li>
+    <li class="nav-work"><a href="/#work">Work</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/pricing">Pricing</a></li>
+    <li class="nav-login-mobile"><a href="https://ourshelf.space/login">Login</a></li>
+    <li class="nav-call"><a href="sms:+19713194085?&amp;body=Hi%20Chris%2C%20I%20have%20a%20question%20about%20ShelfSpace." aria-label="Text Chris now at 971-319-4085"><span class="nav-call-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></svg></span><span class="nav-call-text"><span class="nav-call-kicker">Text Chris now</span><span class="nav-call-num">971-319-4085</span></span></a></li>
+    <li><a href="/contact?cta=cannabis-nav" class="nav-cta">Schedule a Demo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a></li>
+  </ul>
+  <a href="sms:+19713194085?&amp;body=Hi%20Chris%2C%20I%20have%20a%20question%20about%20ShelfSpace." class="nav-call-bar" aria-label="Text Chris now at 971-319-4085"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></svg><span>Text</span></a>
+  <div class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open'); event.stopPropagation();"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- SECTION 1: HERO — motion hero (10/18/2026) -->
+<section class="hero hero--motion" data-persona="brand">
+  <div class="hero-bg">
+    <div class="hero-grid-lines"></div>
+    <div class="hero-parallax-layer" data-speed="0.3">
+      <div class="hero-bg-gradient"></div>
+    </div>
+    <div class="hero-parallax-layer" data-speed="0.15">
+      <div class="hero-bg-gradient-2"></div>
+    </div>
+  </div>
+  <div class="hero-split">
+    <div class="hero-content">
+      <div class="hm-eyebrow show-brand" data-price-note="customer"><span class="hm-eyebrow-dot" aria-hidden="true"></span><span class="hm-eyebrow-num">$<span data-paid-count="6776538">6,776,538</span></span> paid to brands</div>
+      <h1 class="hm-h1"><span class="show-brand">We get you <em>paid.</em></span></h1>
+      <p class="hm-sub show-brand">A high-powered collections team in your pocket, for less than one hire.</p>
+      <div class="hero-actions">
+        <a href="/contact?cta=cannabis-hero" class="btn-primary show-brand">Schedule a Demo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <button type="button" class="hm-watch show-brand" data-watch="rCu5tQu_FGo"><span class="hm-watch-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>Watch it in 60 seconds <span class="hm-watch-len">1:07</span></button>
+    </div>
+
+    <div class="hm-stage" data-price-note="example">
+      <div class="hm-glow"></div>
+      <div class="hm-ghost hm-ghost--2" aria-hidden="true"></div>
+      <div class="hm-ghost hm-ghost--1" aria-hidden="true"></div>
+      <div class="hm-card show-brand" aria-label="Example: a 34-day-late invoice from a dispensary gets paid">
+        <div class="hm-card-top">Invoice #1182 · Green Leaf Dispensary</div>
+        <div class="hm-card-num">$3,280.00</div>
+        <div class="hm-status"><span class="hm-late">34 days late</span><span class="hm-paid">Paid</span></div>
+      </div>
+      <div class="hm-toast show-brand" aria-hidden="true"><span class="hm-toast-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="5 12.5 10 17 19 7"/></svg></span><span class="hm-toast-txt"><b>Payment received</b><span>+$3,280.00 · just now</span></span></div>
+      <div class="hm-caption">Illustration with example numbers</div>
+    </div>
+  </div>
+  <div class="nav-progress"></div>
+</section>
+
+<!-- SECTION 1b: RESULTS — guarantee + 3 case-study stats, directly under the hero (10/26/2026; the filterable story carousel was cut) -->
+<section class="case-studies cs-v2" aria-label="Customer results">
+  <div class="case-studies-inner">
+    <div class="case-studies-header reveal">
+      <p class="case-studies-lead">We guarantee to reduce your outstanding AR by 25%. <em>Or it's free.</em></p>
+      <div class="cs-cta"><a href="/contact?cta=cannabis-cta" class="btn-primary proof-cta-big">Upgrade your business <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+      <p>De-identified to protect our clients.</p>
+    </div>
+    <div class="cs-stats reveal">
+      <a data-price-note="customer" class="cs-stat cs-stat--brand" href="/blog/case-study-brand-past-due-collected-30-days"><div class="cs-stat-n">$<b data-cs-count="417560">417,560</b></div><div class="cs-stat-l">in past-due invoices collected for one brand in its first 30 days</div><div class="cs-stat-go">Read the case study <span aria-hidden="true">&rarr;</span></div></a>
+      <a class="cs-stat cs-stat--ops" href="/blog/case-study-cannabis-farm-past-due-paid"><div class="cs-stat-n"><b data-cs-count="88">88</b><small>%</small></div><div class="cs-stat-l">of a cannabis farm's past-due balance paid in month one</div><div class="cs-stat-go">Read the case study <span aria-hidden="true">&rarr;</span></div></a>
+      <a class="cs-stat cs-stat--credit" href="/blog/case-study-back-office-labor-saved"><div class="cs-stat-n"><b data-cs-count="50">50</b><small> hrs/wk</small></div><div class="cs-stat-l">of sales-rep time back to selling, instead of chasing payments</div><div class="cs-stat-go">Read the case study <span aria-hidden="true">&rarr;</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6b: TESTIMONIALS (rebuilt 10/22/2026). One featured quote at a time, logo tabs underneath
+     (the Ramp / Stripe pattern): every quote gets the same stage, so a one-liner is a headline, not an empty card.
+     Panels share one grid cell, so the stage is as tall as the longest quote and never jumps.
+     All three quotes are real (10/22/2026). One Garden's logo comes from its AR branding upload, with the white text recolored for a light background. -->
+<style>
+.tq { background: var(--green-ghost); padding: 112px 48px; }
+.tq-wrap { max-width: 1040px; margin: 0 auto; }
+.tq-stage { display: grid; background: var(--white); border: 1px solid var(--green-light); border-radius: 28px; padding: 64px 72px 56px; box-shadow: 0 1px 2px rgba(27,67,50,0.06), 0 30px 70px -20px rgba(27,67,50,0.22); position: relative; overflow: hidden; }
+.tq-panel { grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .55s cubic-bezier(0.22,1,0.36,1), transform .55s cubic-bezier(0.22,1,0.36,1), visibility 0s linear .55s; }
+.tq-panel.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: .12s, .12s, 0s; }
+.tq-q { margin: 0 0 36px; color: var(--green-deep); font-weight: 700; letter-spacing: -0.02em; line-height: 1.32; font-size: clamp(22px, 2.3vw, 30px); text-wrap: pretty; }
+.tq-q--xl { font-size: var(--display-size); line-height: 1.04; letter-spacing: -0.033em; }
+.tq-q--l { font-size: clamp(26px, 3vw, 38px); line-height: 1.22; letter-spacing: -0.025em; }
+.tq-q mark { color: inherit; background: linear-gradient(rgba(149,213,178,0.75), rgba(149,213,178,0.75)) 0 88% / 0 0.36em no-repeat; padding: 0 2px; transition: background-size .9s cubic-bezier(0.22,1,0.36,1) .5s; }
+.tq-panel.is-active .tq-q mark { background-size: 100% 0.36em; }
+.tq-who { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid var(--green-light); font-size: 16px; color: var(--slate-500); }
+.tq-who b { color: var(--green-deep); font-weight: 700; }
+.tq-brand { margin-left: auto; height: 44px; width: auto; max-width: 200px; object-fit: contain; }
+.tq-brand--js { display: inline-flex; align-items: center; gap: 9px; height: auto; max-width: none; font-weight: 800; font-size: 22px; letter-spacing: -0.6px; color: var(--slate-800); white-space: nowrap; }
+.tq-brand--js i { font-style: normal; font-weight: 500; }
+.tq-who b + span::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--green-accent); margin: 0 12px 3px 0; vertical-align: middle; }
+.tq-frame { position: relative; }
+.tq-arrow { appearance: none; -webkit-appearance: none; position: absolute; top: 50%; z-index: 2; width: 52px; height: 52px; margin-top: -26px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%; border: 1px solid var(--green-light); background: var(--white); color: var(--green-deep); cursor: pointer; box-shadow: 0 10px 24px -10px rgba(27,67,50,0.35); transition: background .25s, color .25s, transform .25s, box-shadow .25s; }
+.tq-arrow svg { width: 22px; height: 22px; }
+.tq-arrow--prev { left: -76px; }
+.tq-arrow--next { right: -76px; }
+.tq-arrow:hover { background: var(--green-deep); color: var(--white); box-shadow: 0 14px 30px -10px rgba(27,67,50,0.45); }
+.tq-arrow--prev:hover { transform: translateX(-3px); }
+.tq-arrow--next:hover { transform: translateX(3px); }
+.tq-arrow:focus-visible { outline: 2px solid var(--green-mid); outline-offset: 3px; }
+.tq-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 20px; }
+.tq-tab { appearance: none; -webkit-appearance: none; font: inherit; text-transform: none; position: relative; height: 92px; display: flex; align-items: center; justify-content: center; padding: 0 24px; background: var(--white); border: 1px solid var(--green-light); border-radius: 20px; cursor: pointer; overflow: hidden; box-shadow: 0 1px 2px rgba(27,67,50,0.05); transition: border-color .3s, box-shadow .3s, transform .3s; }
+.tq-tab:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -12px rgba(27,67,50,0.25); }
+.tq-tab:focus-visible { outline: 2px solid var(--green-mid); outline-offset: 3px; }
+.tq-tab img { height: 42px; width: auto; max-width: 88%; object-fit: contain; filter: grayscale(1); opacity: .45; transition: filter .35s, opacity .35s; }
+.tq-tab img.tq-ck { height: 50px; }
+.tq-tab img.tq-mc { height: 56px; }
+.tq-tab img.tq-og { height: 44px; }
+.tq-wm { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 22px; letter-spacing: -0.6px; color: var(--slate-800); white-space: nowrap; filter: grayscale(1); opacity: .45; transition: filter .35s, opacity .35s; }
+.tq-tab:hover .tq-wm { opacity: .75; }
+.tq-wm i { font-style: normal; font-weight: 500; }
+.tq-jm { width: 30px; height: 30px; flex: none; }
+.tq-tab img.tq-kc { height: 34px; }
+.tq-tab img.tq-sh { height: 40px; }
+.tq-tab[aria-selected="true"] .tq-wm { filter: none; opacity: 1; }
+.tq-tab:hover img { opacity: .75; }
+.tq-tab[aria-selected="true"] { border-color: var(--green-accent); box-shadow: 0 16px 34px -14px rgba(27,67,50,0.3); }
+.tq-tab[aria-selected="true"] img { filter: none; opacity: 1; }
+.tq-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; }
+.tq-bar i { display: block; height: 100%; width: 0; background: var(--green-mid); }
+.tq-tab[aria-selected="true"] .tq-bar i { width: 100%; }
+.tq.is-live .tq-tab[aria-selected="true"] .tq-bar i { width: 0; animation: tqFill 4s linear forwards; }
+.tq.is-live.is-paused .tq-bar i { animation-play-state: paused; }
+.tq.is-live.is-manual .tq-tab[aria-selected="true"] .tq-bar i { animation: none; width: 100%; }
+@keyframes tqFill { to { width: 100%; } }
+@media (max-width: 1220px) and (min-width: 901px) {
+  .tq-wrap { padding: 0 72px; }
+}
+@media (max-width: 900px) {
+  .tq { padding: 72px 16px; }
+  .tq-stage { padding: 36px 30px 28px; border-radius: 24px; }
+  .tq-arrow { width: 32px; height: 32px; margin-top: -16px; }
+  .tq-arrow svg { width: 16px; height: 16px; }
+  .tq-arrow--prev { left: -16px; }
+  .tq-arrow--next { right: -16px; }
+  .tq-q { font-size: 20px; margin-bottom: 28px; }
+  .tq-q--xl { font-size: var(--display-size); }
+  .tq-q--l { font-size: 24px; }
+  .tq-who { font-size: 15px; flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 18px; }
+  .tq-who b + span::before { display: none; }
+  .tq-brand { margin: 10px 0 0; height: 30px; max-width: 150px; }
+  .tq-brand--js { font-size: 17px; gap: 6px; }
+  .tq-tabs { gap: 8px; margin-top: 12px; grid-template-columns: repeat(6, 1fr); }
+  .tq-tab { grid-column: span 2; }
+  .tq-tab { height: 64px; padding: 0 10px; border-radius: 16px; }
+  .tq-tab img { height: 28px; max-width: 88%; }
+  .tq-tab img.tq-og { height: 24px; }
+  .tq-tab img.tq-mc { height: 30px; }
+  .tq-tab img.tq-ck { height: 26px; }
+  .tq-wm { font-size: 14px; letter-spacing: -0.3px; gap: 5px; }
+  .tq-jm { width: 20px; height: 20px; }
+  .tq-tab img.tq-kc { height: 18px; }
+  .tq-tab img.tq-sh { height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tq-panel, .tq-q mark, .tq-tab { transition: none; }
+  .tq-panel { transform: none; }
+}
+</style>
+<section class="tq" aria-label="What customers say">
+  <div class="tq-wrap reveal">
+    <div class="tq-frame">
+    <button class="tq-arrow tq-arrow--prev" type="button" aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="tq-arrow tq-arrow--next" type="button" aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="tq-stage">
+      <figure class="tq-panel is-active" id="tq-p0" role="tabpanel" aria-labelledby="tq-t0">
+        <blockquote class="tq-q tq-q--xl">&ldquo;ShelfSpace is bringing <mark>modern fin-tech solutions</mark> to the cannabis world.&rdquo;</blockquote>
+        <figcaption class="tq-who"><b>Ean Mullins</b><span>Senior Vice President, Safe Harbor</span><img class="tq-brand tq-sh" src="/logos/partners/safe-harbor.svg" alt="Safe Harbor" width="111" height="38" loading="lazy"></figcaption>
+      </figure>
+      <figure class="tq-panel" id="tq-p1" role="tabpanel" aria-labelledby="tq-t1">
+        <blockquote class="tq-q tq-q--xl">&ldquo;It&rsquo;s like <mark>QuickBooks on steroids</mark>.&rdquo;</blockquote>
+        <figcaption class="tq-who"><b>Josh Covert</b><span>CEO, Meds Cafe</span><img class="tq-brand" src="/logos/customers/meds-cafe.png" alt="Meds Cafe" width="480" height="160" loading="lazy"></figcaption>
+      </figure>
+      <figure class="tq-panel" id="tq-p2" role="tabpanel" aria-labelledby="tq-t2">
+        <blockquote class="tq-q tq-q--xl">&ldquo;It&rsquo;s been a <mark>great addition</mark> to our AR efforts!&rdquo;</blockquote>
+        <figcaption class="tq-who"><b>Shawna Gurgul</b><span>Sales Operations Administrator, One Garden</span><img class="tq-brand" src="/logos/customers/one-garden.png" alt="One Garden" width="480" height="144" loading="lazy"></figcaption>
+      </figure>
+      <figure class="tq-panel" id="tq-p3" role="tabpanel" aria-labelledby="tq-t3">
+        <blockquote class="tq-q tq-q--xl">&ldquo;Freed up much-needed time to go out and <mark>focus on sales</mark>.&rdquo;</blockquote>
+        <figcaption class="tq-who"><b>Avery Leveston</b><span>CEO, Cowboy Kush</span><img class="tq-brand" src="/logos/customers/cowboy-kush-mark.svg" alt="Cowboy Kush" width="190" height="65" loading="lazy"></figcaption>
+      </figure>
+      <figure class="tq-panel" id="tq-p4" role="tabpanel" aria-labelledby="tq-t4">
+        <blockquote class="tq-q tq-q--xl">&ldquo;ShelfSpace is a <mark>secret weapon</mark> for Michigan cannabis operators.&rdquo;</blockquote>
+        <figcaption class="tq-who"><b>Jessa P.</b><span>CEO, Jesstures LLC</span><span class="tq-brand tq-brand--js" role="img" aria-label="Jesstures"><svg class="tq-jm" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e8590c"/><path d="M18.5 8v10.5a4.5 4.5 0 0 1-8.6 1.9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M22.5 9.5c1.6 1.4 1.6 4.2 0 5.6M25.2 7.4c2.9 2.6 2.9 7.2 0 9.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/></svg><span>Jess<i>tures</i></span></span></figcaption>
+      </figure>
+      <figure class="tq-panel" id="tq-p5" role="tabpanel" aria-labelledby="tq-t5">
+        <blockquote class="tq-q tq-q--xl">&ldquo;ShelfSpace has been a <mark>game-changer</mark> for our business.&rdquo;</blockquote>
+        <figcaption class="tq-who"><b>Noah Braunstein</b><span>Operations Manager, KushCart</span><img class="tq-brand" src="/logos/customers/kushcart.png" alt="KushCart" width="836" height="136" loading="lazy"></figcaption>
+      </figure>
+    </div>
+    </div>
+    <div class="tq-tabs" role="tablist" aria-label="Customer quotes">
+      <button class="tq-tab" type="button" role="tab" id="tq-t0" aria-controls="tq-p0" aria-selected="true"><img class="tq-sh" src="/logos/partners/safe-harbor.svg" alt="Safe Harbor" width="111" height="38" loading="lazy"><span class="tq-bar"><i></i></span></button>
+      <button class="tq-tab" type="button" role="tab" id="tq-t1" aria-controls="tq-p1" aria-selected="false" tabindex="-1"><img class="tq-mc" src="/logos/customers/meds-cafe.png" alt="Meds Cafe" width="480" height="160" loading="lazy"><span class="tq-bar"><i></i></span></button>
+      <button class="tq-tab" type="button" role="tab" id="tq-t2" aria-controls="tq-p2" aria-selected="false" tabindex="-1"><img class="tq-og" src="/logos/customers/one-garden.png" alt="One Garden" width="480" height="144" loading="lazy"><span class="tq-bar"><i></i></span></button>
+      <button class="tq-tab" type="button" role="tab" id="tq-t3" aria-controls="tq-p3" aria-selected="false" tabindex="-1"><img class="tq-ck" src="/logos/customers/cowboy-kush-mark.svg" alt="Cowboy Kush" width="190" height="65" loading="lazy"><span class="tq-bar"><i></i></span></button>
+      <button class="tq-tab" type="button" role="tab" id="tq-t4" aria-controls="tq-p4" aria-selected="false" tabindex="-1"><span class="tq-wm tq-js" role="img" aria-label="Jesstures"><svg class="tq-jm" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e8590c"/><path d="M18.5 8v10.5a4.5 4.5 0 0 1-8.6 1.9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M22.5 9.5c1.6 1.4 1.6 4.2 0 5.6M25.2 7.4c2.9 2.6 2.9 7.2 0 9.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/></svg><span>Jess<i>tures</i></span></span><span class="tq-bar"><i></i></span></button>
+      <button class="tq-tab" type="button" role="tab" id="tq-t5" aria-controls="tq-p5" aria-selected="false" tabindex="-1"><img class="tq-kc" src="/logos/customers/kushcart.png" alt="KushCart" width="836" height="136" loading="lazy"><span class="tq-bar"><i></i></span></button>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var root = document.querySelector('.tq');
+  if (!root) return;
+  var tabs = [].slice.call(root.querySelectorAll('.tq-tab'));
+  var panels = [].slice.call(root.querySelectorAll('.tq-panel'));
+  var cur = 0;
+  function show(i, focus) {
+    cur = (i + tabs.length) % tabs.length;
+    tabs.forEach(function (t, k) {
+      var on = k === cur;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panels[k].classList.toggle('is-active', on);
+    });
+    if (focus) tabs[cur].focus();
+  }
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { root.classList.add('is-manual'); show(k); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); root.classList.add('is-manual'); show(cur + d, true); }
+    });
+    t.querySelector('.tq-bar i').addEventListener('animationend', function () {
+      if (!root.classList.contains('is-manual')) show(cur + 1);
+    });
+  });
+  root.querySelector('.tq-arrow--prev').addEventListener('click', function () { root.classList.add('is-manual'); show(cur - 1); });
+  root.querySelector('.tq-arrow--next').addEventListener('click', function () { root.classList.add('is-manual'); show(cur + 1); });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  root.classList.add('is-live', 'is-paused');
+  var seen = false, hover = false;
+  function sync() { root.classList.toggle('is-paused', !seen || hover); }
+  root.addEventListener('mouseenter', function () { hover = true; sync(); });
+  root.addEventListener('mouseleave', function () { hover = false; sync(); });
+  new IntersectionObserver(function (es) { seen = es[0].isIntersecting; sync(); }, { threshold: 0.4 }).observe(root);
+})();
+</script>
+
+<!-- SECTION 1.5a: BRAND TICKER — vendors paid through ShelfSpace -->
+<section class="brand-ticker brand-ticker--tight">
+  <div class="brand-ticker-label">Brands getting paid using ShelfSpace</div>
+  <div class="brand-ticker-track">
+    <img src="/logos/brands/curaleaf.png" alt="Curaleaf — paid via ShelfSpace" class="brand-ticker-logo">
+    <img src="/logos/brands/cresco.png" alt="Cresco Labs — paid via ShelfSpace" class="brand-ticker-logo brand-ticker-logo--sm">
+    <img src="/logos/brands/gti.png" alt="Green Thumb Industries — paid via ShelfSpace" class="brand-ticker-logo brand-ticker-logo--sm">
+    <img src="/logos/brands/holistic.png" alt="Holistic Industries — paid via ShelfSpace" class="brand-ticker-logo">
+    <img src="/logos/brands/kiva.png" alt="Kiva Confections — paid via ShelfSpace" class="brand-ticker-logo brand-ticker-logo--sm">
+    <img src="/logos/brands/wyld.png" alt="Wyld — paid via ShelfSpace" class="brand-ticker-logo brand-ticker-logo--lg">
+    <img src="/logos/brands/marimed.png" alt="MariMed — paid via ShelfSpace" class="brand-ticker-logo brand-ticker-logo--lg">
+    <img src="/logos/brands/jushi.png" alt="Jushi Holdings — paid via ShelfSpace" class="brand-ticker-logo">
+    <img src="/logos/brands/rove.png" alt="Rove — paid via ShelfSpace" class="brand-ticker-logo">
+    <img src="/logos/brands/fernway.png" alt="Fernway — paid via ShelfSpace" class="brand-ticker-logo">
+    <img src="/logos/brands/curaleaf.png" alt="Curaleaf" aria-hidden="true" class="brand-ticker-logo">
+    <img src="/logos/brands/cresco.png" alt="Cresco Labs" aria-hidden="true" class="brand-ticker-logo brand-ticker-logo--sm">
+    <img src="/logos/brands/gti.png" alt="Green Thumb Industries" aria-hidden="true" class="brand-ticker-logo brand-ticker-logo--sm">
+    <img src="/logos/brands/holistic.png" alt="Holistic Industries" aria-hidden="true" class="brand-ticker-logo">
+    <img src="/logos/brands/kiva.png" alt="Kiva Confections" aria-hidden="true" class="brand-ticker-logo brand-ticker-logo--sm">
+    <img src="/logos/brands/wyld.png" alt="Wyld" aria-hidden="true" class="brand-ticker-logo brand-ticker-logo--lg">
+    <img src="/logos/brands/marimed.png" alt="MariMed" aria-hidden="true" class="brand-ticker-logo brand-ticker-logo--lg">
+    <img src="/logos/brands/jushi.png" alt="Jushi" aria-hidden="true" class="brand-ticker-logo">
+    <img src="/logos/brands/rove.png" alt="Rove" aria-hidden="true" class="brand-ticker-logo">
+    <img src="/logos/brands/fernway.png" alt="Fernway" aria-hidden="true" class="brand-ticker-logo">
+  </div>
+</section>
+
+
+
+
+<!-- SECTION 6: TRUST — one bento, trust in two seconds (10/22/2026) -->
+<style>
+.tb { background: var(--white); padding: 104px 48px 96px; position: relative; overflow: hidden; }
+.tb::before { content: ""; position: absolute; left: 50%; top: 40px; width: 1100px; height: 700px; margin-left: -550px; background: radial-gradient(closest-side, rgba(149,213,178,0.22), transparent); pointer-events: none; }
+.tb > * { position: relative; }
+.tb-h { text-align: center; font-size: var(--display-size); font-weight: 700; color: var(--green-deep); letter-spacing: -0.033em; line-height: 1.02; margin: 0 auto 48px; max-width: 1120px; text-wrap: balance; }
+.tb-h em { font-style: normal; color: var(--green-mid); }
+.tb-grid { display: grid; grid-template-columns: 1.05fr 1fr; grid-template-rows: auto auto; gap: 20px; max-width: 1080px; margin: 0 auto; }
+/* photo */
+.tb-me { grid-row: span 2; position: relative; min-height: 600px; border-radius: 28px; overflow: hidden; isolation: isolate; color: var(--white); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; box-shadow: 0 40px 90px rgba(27,67,50,0.30); }
+.tb-me-img { position: absolute; inset: 0; z-index: -2; background: var(--green-deep) url('/chris-mitchem.jpg') center 16% / cover no-repeat; transform: scale(1.02); transition: transform 1.2s cubic-bezier(0.22,1,0.36,1); }
+.tb-me:hover .tb-me-img { transform: scale(1.07); }
+.tb-me::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15,42,31,0) 30%, rgba(15,42,31,0.70) 60%, #0f2a1f 100%); }
+.tb-mso { font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; line-height: 1.08; letter-spacing: -1px; margin: 0 0 18px; max-width: 420px; text-wrap: balance; }
+.tb-mso em { font-style: normal; color: var(--green-accent); }
+.tb-edu { display: flex; gap: 0; margin: 0 0 20px; }
+.tb-edu span { flex: 1; height: 44px; display: flex; align-items: center; justify-content: center; }
+.tb-edu span + span { border-left: 1px solid rgba(255,255,255,0.22); }
+.tb-edu img { max-width: 82%; max-height: 32px; width: auto; height: auto; filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0,0,0,0.35)); }
+.tb-id { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid rgba(149,213,178,0.25); }
+.tb-id b { display: block; font-size: 17px; font-weight: 700; }
+.tb-id small { display: block; font-size: 13px; color: var(--green-accent); margin-top: 1px; }
+.tb-li { flex: none; width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: var(--white); background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); transition: background .2s; }
+.tb-li:hover { background: rgba(255,255,255,0.24); }
+/* partners */
+.tb-card { border-radius: 28px; padding: 28px; }
+.tb-partners { display: flex; flex-direction: column; justify-content: center; background: var(--white); border: 1px solid var(--slate-200); box-shadow: 0 18px 50px rgba(27,67,50,0.10); }
+.tb-tag { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--green-mid); margin: 0 0 18px; }
+.tb-tag svg { width: 16px; height: 16px; }
+.tb-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tb-logos span { height: 108px; border-radius: 18px; background: var(--slate-50); border: 1px solid var(--slate-100); display: flex; align-items: center; justify-content: center; padding: 16px 20px; transition: transform .35s cubic-bezier(0.22,1,0.36,1), background .35s, box-shadow .35s; }
+.tb-logos span:hover { transform: translateY(-3px); background: var(--white); box-shadow: 0 14px 30px rgba(27,67,50,0.12); }
+.tb-logos img { max-width: 100%; max-height: 50px; width: auto; height: auto; }
+.tb-logos img.tb-xero { max-height: 62px; }
+.tb-logos img.tb-sh { height: 48px; max-height: 48px; }
+.tb-logos img[src$="alero.svg"] { height: 50px; }
+.tb-logos:has(> :nth-child(5)) span { height: 92px; }
+/* code */
+.tb-code { background: #0f2a1f; color: #e6f4ea; box-shadow: 0 30px 70px rgba(27,67,50,0.30); position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.tb-code::before { content: ""; position: absolute; right: -80px; top: -80px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(closest-side, rgba(149,213,178,0.28), transparent); pointer-events: none; }
+.tb-code h3 { position: relative; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; color: var(--white); margin: 0 0 10px; }
+.tb-num { position: relative; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: clamp(46px, 5.4vw, 70px); font-weight: 700; letter-spacing: -2.5px; line-height: 1; color: var(--green-accent); text-shadow: 0 0 40px rgba(149,213,178,0.35); }
+.tb-lbl { position: relative; display: flex; align-items: center; gap: 8px; margin-top: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .8px; text-transform: uppercase; color: rgba(230,244,234,0.65); }
+.tb-lbl i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px #22c55e; animation: tbBlink 1.2s steps(1) infinite; }
+@keyframes tbBlink { 50% { opacity: 0.25; } }
+@media (max-width: 900px) {
+  .tb { padding: 72px 16px; }
+  .tb-h { margin-bottom: 32px; }
+  .tb-grid { grid-template-columns: 1fr; max-width: 560px; }
+  .tb-me { grid-row: auto; min-height: 520px; padding: 20px; }
+  .tb-edu span { height: 44px; padding: 6px 8px; }
+  .tb-edu img { max-height: 28px; }
+  .tb-card { padding: 22px; }
+  .tb-logos span { height: 76px; padding: 12px 14px; }
+  .tb-logos img { max-height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .tb-lbl i { animation: none; } .tb-me-img, .tb-logos span { transition: none; } }
+</style>
+<section class="tb" id="trust" aria-labelledby="trust-heading">
+  <h2 id="trust-heading" class="tb-h reveal">Built by cannabis operators <em>for cannabis operators.</em></h2>
+  <div class="tb-grid">
+    <div class="tb-me reveal">
+      <div class="tb-me-img" role="img" aria-label="Chris Mitchem, ShelfSpace founder"></div>
+      <p class="tb-mso">Founder of a successful <em>cannabis MSO</em></p>
+      <div class="tb-edu">
+        <span><img src="/logos/edu/wsu.png" alt="Washington State University" width="400" height="119" loading="lazy"></span>
+        <span><img src="/logos/edu/scu.png" alt="Santa Clara University" width="400" height="97" loading="lazy"></span>
+        <span><img src="/logos/edu/fortune500.png" alt="Fortune 500" width="520" height="83" loading="lazy"></span>
+      </div>
+      <div class="tb-id"><div><b>Chris Mitchem, MBA</b><small>Founder &amp; CEO, ShelfSpace</small></div><a class="tb-li" href="https://www.linkedin.com/in/chris-mitchem-mba/" target="_blank" rel="noopener" aria-label="Chris Mitchem on LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div>
+    </div>
+    <div class="tb-card tb-code reveal reveal-delay-1">
+      <h3>Brand payments using ShelfSpace</h3>
+      <div class="tb-num" data-price-note="customer">$<span data-paid-count="6776538">6,776,538</span></div>
+      <div class="tb-lbl"><i></i>live &middot; paid through ShelfSpace</div>
+    </div>
+    <div class="tb-card tb-partners reveal reveal-delay-2">
+      <p class="tb-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Powered by</p>
+      <div class="tb-logos">
+        <span><img src="/metrc-logo-v2.png" alt="Metrc certified third-party vendor" width="1071" height="307" loading="lazy"></span>
+        <span><img src="/logos/quickbooks.png" alt="Intuit QuickBooks" width="626" height="160" loading="lazy"></span>
+        <span><img src="/logos/partners/alero.svg" alt="Alero Financial" width="232" height="103" loading="lazy"></span>
+        <span><img src="/logos/partners/microsoft.svg" alt="Microsoft" width="338" height="72" loading="lazy"></span>
+        <span><img class="tb-xero" src="/logos/partners/xero.svg" alt="Xero" width="120" height="120" loading="lazy"></span>
+        <span><img class="tb-sh" src="/logos/partners/safe-harbor.svg" alt="Safe Harbor" width="111" height="38" loading="lazy"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SECTION 7: INTEGRATIONS TICKER (10/24/2026) — replaces the POS ticker: every tool on /integrations, in color, two rows drifting opposite ways. -->
+<style>
+.it-ticker { padding: 72px 0 80px; background: var(--white); overflow: hidden; position: relative; }
+.it-head { text-align: center; padding: 0 16px; margin: 0 auto 32px; }
+.it-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--green-mid); margin: 0 0 10px; }
+.it-title { font-size: clamp(26px, 3vw, 38px); font-weight: 800; letter-spacing: -1px; line-height: 1.1; color: var(--green-deep); margin: 0 0 14px; text-wrap: balance; }
+.it-all { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--green-mid); text-decoration: none; }
+.it-all:hover { color: var(--green-deep); }
+.it-all span { transition: transform .25s; }
+.it-all:hover span { transform: translateX(4px); }
+.it-row { overflow: hidden; padding: 8px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.it-track { display: flex; gap: 14px; width: max-content; animation: it-scroll 70s linear infinite; }
+.it-row--b .it-track { animation-direction: reverse; animation-duration: 80s; }
+.it-row:hover .it-track { animation-play-state: paused; }
+.it-chip { flex: none; display: inline-flex; align-items: center; gap: 12px; height: 60px; padding: 0 22px 0 14px; background: var(--white); border: 1px solid var(--slate-100); border-radius: 16px; box-shadow: 0 6px 18px rgba(27,67,50,0.07); font-size: 16px; font-weight: 600; color: var(--slate-800); white-space: nowrap; transition: transform .3s, box-shadow .3s; }
+.it-chip:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(27,67,50,0.13); }
+.it-chip img { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; }
+@keyframes it-scroll { to { transform: translateX(calc(-50% - 7px)); } }
+@media (max-width: 700px) {
+  .it-ticker { padding: 56px 0 60px; }
+  .it-chip { height: 50px; font-size: 14px; gap: 10px; padding: 0 16px 0 10px; }
+  .it-chip img { width: 28px; height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .it-track { animation: none; } }
+</style>
+<section class="it-ticker" aria-labelledby="it-heading">
+  <div class="it-head">
+    <p class="it-label">Integrations</p>
+    <h2 id="it-heading" class="it-title">Works with the tools you already use</h2>
+    <a class="it-all" href="/integrations">See all 60+ integrations <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <div class="it-row it-row--a"><div class="it-track"><span class="it-chip"><img src="/logos/directory/metrc.png" alt="Metrc" width="32" height="32" loading="lazy"><span>Metrc</span></span><span class="it-chip"><img src="/logos/directory/quickbooks.png" alt="QuickBooks Online" width="32" height="32" loading="lazy"><span>QuickBooks Online</span></span><span class="it-chip"><img src="/logos/directory/plaid.png" alt="Plaid" width="32" height="32" loading="lazy"><span>Plaid</span></span><span class="it-chip"><img src="/logos/directory/m365.png" alt="Outlook &amp; M365" width="32" height="32" loading="lazy"><span>Outlook &amp; M365</span></span><span class="it-chip"><img src="/logos/directory/gmail.png" alt="Gmail &amp; Workspace" width="32" height="32" loading="lazy"><span>Gmail &amp; Workspace</span></span><span class="it-chip"><img src="/logos/directory/claude.png" alt="Claude" width="32" height="32" loading="lazy"><span>Claude</span></span><span class="it-chip"><img src="/logos/directory/chatgpt.png" alt="ChatGPT" width="32" height="32" loading="lazy"><span>ChatGPT</span></span><span class="it-chip"><img src="/logos/directory/apex.png" alt="Apex Trading" width="32" height="32" loading="lazy"><span>Apex Trading</span></span><span class="it-chip"><img src="/logos/directory/distru.png" alt="Distru" width="32" height="32" loading="lazy"><span>Distru</span></span><span class="it-chip"><img src="/logos/directory/nabis.png" alt="Nabis" width="32" height="32" loading="lazy"><span>Nabis</span></span><span class="it-chip"><img src="/logos/directory/leaflink.png" alt="LeafLink" width="32" height="32" loading="lazy"><span>LeafLink</span></span><span class="it-chip"><img src="/logos/directory/canix.png" alt="Canix" width="32" height="32" loading="lazy"><span>Canix</span></span><span class="it-chip"><img src="/logos/directory/flourish.png" alt="Flourish" width="32" height="32" loading="lazy"><span>Flourish</span></span><span class="it-chip"><img src="/logos/directory/growflow.png" alt="GrowFlow" width="32" height="32" loading="lazy"><span>GrowFlow</span></span><span class="it-chip"><img src="/logos/directory/xero.png" alt="Xero" width="32" height="32" loading="lazy"><span>Xero</span></span><span class="it-chip"><img src="/logos/directory/netsuite.png" alt="NetSuite" width="32" height="32" loading="lazy"><span>NetSuite</span></span><span class="it-chip"><img src="/logos/directory/sage.png" alt="Sage" width="32" height="32" loading="lazy"><span>Sage</span></span><span class="it-chip"><img src="/logos/directory/zoho.png" alt="Zoho Books" width="32" height="32" loading="lazy"><span>Zoho Books</span></span><span class="it-chip"><img src="/logos/directory/freshbooks.png" alt="FreshBooks" width="32" height="32" loading="lazy"><span>FreshBooks</span></span><span class="it-chip"><img src="/logos/directory/wave.png" alt="Wave" width="32" height="32" loading="lazy"><span>Wave</span></span><span class="it-chip"><img src="/logos/directory/billcom.png" alt="Bill.com" width="32" height="32" loading="lazy"><span>Bill.com</span></span><span class="it-chip"><img src="/logos/directory/melio.png" alt="Melio" width="32" height="32" loading="lazy"><span>Melio</span></span><span class="it-chip"><img src="/logos/directory/acumatica.png" alt="Acumatica" width="32" height="32" loading="lazy"><span>Acumatica</span></span><span class="it-chip"><img src="/logos/directory/odoo.png" alt="Odoo" width="32" height="32" loading="lazy"><span>Odoo</span></span><span class="it-chip"><img src="/logos/directory/excel.png" alt="Excel &amp; Sheets" width="32" height="32" loading="lazy"><span>Excel &amp; Sheets</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/metrc.png" alt="" width="32" height="32" loading="lazy"><span>Metrc</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/quickbooks.png" alt="" width="32" height="32" loading="lazy"><span>QuickBooks Online</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/plaid.png" alt="" width="32" height="32" loading="lazy"><span>Plaid</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/m365.png" alt="" width="32" height="32" loading="lazy"><span>Outlook &amp; M365</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/gmail.png" alt="" width="32" height="32" loading="lazy"><span>Gmail &amp; Workspace</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/claude.png" alt="" width="32" height="32" loading="lazy"><span>Claude</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/chatgpt.png" alt="" width="32" height="32" loading="lazy"><span>ChatGPT</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/apex.png" alt="" width="32" height="32" loading="lazy"><span>Apex Trading</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/distru.png" alt="" width="32" height="32" loading="lazy"><span>Distru</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/nabis.png" alt="" width="32" height="32" loading="lazy"><span>Nabis</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/leaflink.png" alt="" width="32" height="32" loading="lazy"><span>LeafLink</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/canix.png" alt="" width="32" height="32" loading="lazy"><span>Canix</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/flourish.png" alt="" width="32" height="32" loading="lazy"><span>Flourish</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/growflow.png" alt="" width="32" height="32" loading="lazy"><span>GrowFlow</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/xero.png" alt="" width="32" height="32" loading="lazy"><span>Xero</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/netsuite.png" alt="" width="32" height="32" loading="lazy"><span>NetSuite</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/sage.png" alt="" width="32" height="32" loading="lazy"><span>Sage</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/zoho.png" alt="" width="32" height="32" loading="lazy"><span>Zoho Books</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/freshbooks.png" alt="" width="32" height="32" loading="lazy"><span>FreshBooks</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/wave.png" alt="" width="32" height="32" loading="lazy"><span>Wave</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/billcom.png" alt="" width="32" height="32" loading="lazy"><span>Bill.com</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/melio.png" alt="" width="32" height="32" loading="lazy"><span>Melio</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/acumatica.png" alt="" width="32" height="32" loading="lazy"><span>Acumatica</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/odoo.png" alt="" width="32" height="32" loading="lazy"><span>Odoo</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/excel.png" alt="" width="32" height="32" loading="lazy"><span>Excel &amp; Sheets</span></span></div></div>
+  <div class="it-row it-row--b"><div class="it-track"><span class="it-chip"><img src="/logos/directory/dutchie.png" alt="Dutchie" width="32" height="32" loading="lazy"><span>Dutchie</span></span><span class="it-chip"><img src="/logos/directory/flowhub.png" alt="Flowhub" width="32" height="32" loading="lazy"><span>Flowhub</span></span><span class="it-chip"><img src="/logos/directory/treez.png" alt="Treez" width="32" height="32" loading="lazy"><span>Treez</span></span><span class="it-chip"><img src="/logos/directory/blaze.png" alt="Blaze" width="32" height="32" loading="lazy"><span>Blaze</span></span><span class="it-chip"><img src="/logos/directory/cova.png" alt="Cova" width="32" height="32" loading="lazy"><span>Cova</span></span><span class="it-chip"><img src="/logos/directory/leafly.png" alt="Leafly" width="32" height="32" loading="lazy"><span>Leafly</span></span><span class="it-chip"><img src="/logos/directory/weedmaps.png" alt="Weedmaps POS" width="32" height="32" loading="lazy"><span>Weedmaps POS</span></span><span class="it-chip"><img src="/logos/directory/jane.png" alt="Jane POS" width="32" height="32" loading="lazy"><span>Jane POS</span></span><span class="it-chip"><img src="/logos/directory/meadow.png" alt="Meadow" width="32" height="32" loading="lazy"><span>Meadow</span></span><span class="it-chip"><img src="/logos/directory/posabit.png" alt="POSaBIT" width="32" height="32" loading="lazy"><span>POSaBIT</span></span><span class="it-chip"><img src="/logos/directory/greenline.png" alt="Greenline" width="32" height="32" loading="lazy"><span>Greenline</span></span><span class="it-chip"><img src="/logos/directory/biotrack.png" alt="BioTrack" width="32" height="32" loading="lazy"><span>BioTrack</span></span><span class="it-chip"><img src="/logos/directory/mjfreeway.png" alt="MJ Platform" width="32" height="32" loading="lazy"><span>MJ Platform</span></span><span class="it-chip"><img src="/logos/directory/cultivera.png" alt="Cultivera" width="32" height="32" loading="lazy"><span>Cultivera</span></span><span class="it-chip"><img src="/logos/directory/proteus420.png" alt="Proteus420" width="32" height="32" loading="lazy"><span>Proteus420</span></span><span class="it-chip"><img src="/logos/directory/kindhouse.png" alt="KindHouse" width="32" height="32" loading="lazy"><span>KindHouse</span></span><span class="it-chip"><img src="/logos/directory/aerva.png" alt="Aerva" width="32" height="32" loading="lazy"><span>Aerva</span></span><span class="it-chip"><img src="/logos/directory/baryon.png" alt="Baryon" width="32" height="32" loading="lazy"><span>Baryon</span></span><span class="it-chip"><img src="/logos/directory/trym.png" alt="Trym" width="32" height="32" loading="lazy"><span>Trym</span></span><span class="it-chip"><img src="/logos/directory/leaftrade.png" alt="Leaf Trade" width="32" height="32" loading="lazy"><span>Leaf Trade</span></span><span class="it-chip"><img src="/logos/directory/alleaves.png" alt="Alleaves" width="32" height="32" loading="lazy"><span>Alleaves</span></span><span class="it-chip"><img src="/logos/directory/indicaonline.png" alt="IndicaOnline" width="32" height="32" loading="lazy"><span>IndicaOnline</span></span><span class="it-chip"><img src="/logos/directory/greenbits.png" alt="Greenbits" width="32" height="32" loading="lazy"><span>Greenbits</span></span><span class="it-chip"><img src="/logos/directory/magestore.png" alt="Magestore" width="32" height="32" loading="lazy"><span>Magestore</span></span><span class="it-chip"><img src="/logos/directory/webjoint.png" alt="WebJoint" width="32" height="32" loading="lazy"><span>WebJoint</span></span><span class="it-chip"><img src="/logos/directory/tymber.png" alt="Tymber" width="32" height="32" loading="lazy"><span>Tymber</span></span><span class="it-chip"><img src="/logos/directory/dispense.png" alt="Dispense" width="32" height="32" loading="lazy"><span>Dispense</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/dutchie.png" alt="" width="32" height="32" loading="lazy"><span>Dutchie</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/flowhub.png" alt="" width="32" height="32" loading="lazy"><span>Flowhub</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/treez.png" alt="" width="32" height="32" loading="lazy"><span>Treez</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/blaze.png" alt="" width="32" height="32" loading="lazy"><span>Blaze</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/cova.png" alt="" width="32" height="32" loading="lazy"><span>Cova</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/leafly.png" alt="" width="32" height="32" loading="lazy"><span>Leafly</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/weedmaps.png" alt="" width="32" height="32" loading="lazy"><span>Weedmaps POS</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/jane.png" alt="" width="32" height="32" loading="lazy"><span>Jane POS</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/meadow.png" alt="" width="32" height="32" loading="lazy"><span>Meadow</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/posabit.png" alt="" width="32" height="32" loading="lazy"><span>POSaBIT</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/greenline.png" alt="" width="32" height="32" loading="lazy"><span>Greenline</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/biotrack.png" alt="" width="32" height="32" loading="lazy"><span>BioTrack</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/mjfreeway.png" alt="" width="32" height="32" loading="lazy"><span>MJ Platform</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/cultivera.png" alt="" width="32" height="32" loading="lazy"><span>Cultivera</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/proteus420.png" alt="" width="32" height="32" loading="lazy"><span>Proteus420</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/kindhouse.png" alt="" width="32" height="32" loading="lazy"><span>KindHouse</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/aerva.png" alt="" width="32" height="32" loading="lazy"><span>Aerva</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/baryon.png" alt="" width="32" height="32" loading="lazy"><span>Baryon</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/trym.png" alt="" width="32" height="32" loading="lazy"><span>Trym</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/leaftrade.png" alt="" width="32" height="32" loading="lazy"><span>Leaf Trade</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/alleaves.png" alt="" width="32" height="32" loading="lazy"><span>Alleaves</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/indicaonline.png" alt="" width="32" height="32" loading="lazy"><span>IndicaOnline</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/greenbits.png" alt="" width="32" height="32" loading="lazy"><span>Greenbits</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/magestore.png" alt="" width="32" height="32" loading="lazy"><span>Magestore</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/webjoint.png" alt="" width="32" height="32" loading="lazy"><span>WebJoint</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/tymber.png" alt="" width="32" height="32" loading="lazy"><span>Tymber</span></span><span class="it-chip" aria-hidden="true"><img aria-hidden="true" src="/logos/directory/dispense.png" alt="" width="32" height="32" loading="lazy"><span>Dispense</span></span></div></div>
+</section>
+
+<!-- SECTION 7b: CUSTOM SOFTWARE (11/11/2026) — one band pointing finance teams to /custom-software -->
+<style>
+.cs-band { width: calc(100% - 48px); max-width: 1200px; margin: 8px auto 72px; border-radius: 40px; background: radial-gradient(120% 140% at 100% 0%, #2d6a4f 0%, var(--green-deep) 55%); color: #fff; padding: 64px 64px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; box-shadow: 0 24px 60px rgba(27,67,50,0.22); }
+.cs-band-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #95d5b2; margin: 0 0 12px; }
+.cs-band h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 800; letter-spacing: -1.2px; line-height: 1.08; margin: 0 0 16px; color: #fff; text-wrap: balance; }
+.cs-band h2 em { font-style: normal; color: #95d5b2; }
+.cs-band p { font-size: 18px; line-height: 1.55; color: rgba(255,255,255,0.82); margin: 0 0 24px; }
+.cs-band-link { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #95d5b2; text-decoration: none; }
+.cs-band-link:hover { color: #fff; }
+.cs-band-link span { transition: transform .25s; }
+.cs-band-link:hover span { transform: translateX(4px); }
+.cs-band-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cs-band-list li { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.07); border: 1px solid rgba(149,213,178,0.22); border-radius: 16px; padding: 16px 18px; font-size: 16px; font-weight: 600; color: #fff; }
+.cs-band-list li i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #95d5b2; box-shadow: 0 0 0 5px rgba(149,213,178,0.18); }
+@media (max-width: 900px) { .cs-band { grid-template-columns: 1fr; padding: 48px 32px; gap: 32px; } }
+@media (max-width: 600px) { .cs-band { width: calc(100% - 32px); border-radius: 28px; padding: 40px 22px; margin-bottom: 56px; } .cs-band p { font-size: 16px; } .cs-band-list li { font-size: 15px; padding: 14px 16px; } }
+</style>
+<section class="cs-band" aria-labelledby="cs-band-h">
+  <div class="reveal">
+    <p class="cs-band-label">Or have us build it</p>
+    <h2 id="cs-band-h">Off-the-shelf only goes so far. <em>We build the rest.</em></h2>
+    <p>Bring us the process that eats your team&rsquo;s week. We build the tool on the same platform that already moves money for cannabis companies, then run it and keep it current for as long as you use it.</p>
+    <a class="cs-band-link" href="/custom-software">See what we build <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <ul class="cs-band-list reveal reveal-delay-1">
+    <li><i aria-hidden="true"></i>AR, AP and bill pay from your own bank account</li>
+    <li><i aria-hidden="true"></i>Expense reports and reimbursements</li>
+    <li><i aria-hidden="true"></i>Metrc, Xero, QuickBooks and Sage, connected</li>
+    <li><i aria-hidden="true"></i>AI calls and email assistants that do the chasing</li>
+    <li><i aria-hidden="true"></i>Hosted, secured and kept current by us</li>
+  </ul>
+</section>
+
+<section class="vf-band" id="watch" aria-labelledby="watch-heading">
+  <div class="vf-inner">
+    <div class="vf-head reveal">
+      <h2 id="watch-heading">Watch it work</h2>
+      <p>Recorded start to finish. Hit play.</p>
+    </div>
+    <div class="vf-grid reveal reveal-delay-1">
+      <div class="vf-card vf-card--1">
+        <button type="button" class="vf-thumb" data-yt="rCu5tQu_FGo" aria-label="Play: Your unpaid invoices, paid (1:07)">
+          <img src="https://i.ytimg.com/vi/rCu5tQu_FGo/maxresdefault.jpg?v=20261029" alt="Your unpaid invoices, paid, ShelfSpace video" loading="lazy" width="1280" height="720">
+          <span class="vf-tag">New · ShelfSpace in a minute</span><span class="vf-len">1:07</span>
+          <span class="vf-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+        <a class="vf-body" href="/tutorials/shelfspace-hype">
+          <h3>Your unpaid invoices, paid. In one minute.</h3>
+          <p>Load an invoice, pick how we reach the store, and the money lands in your bank. We don&#x27;t take a cut.</p>
+          <span class="vf-cta">Watch + transcript <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span>
+        </a>
+      </div>
+      <div class="vf-card vf-card--2">
+        <button type="button" class="vf-thumb" data-yt="h2BXg_DM-G8" aria-label="Play: A final notice on your own letterhead (3:36)">
+          <img src="https://i.ytimg.com/vi/h2BXg_DM-G8/maxresdefault.jpg?v=20261029" alt="A final notice on your own letterhead, ShelfSpace video" loading="lazy" width="1280" height="720">
+          <span class="vf-tag">New</span><span class="vf-len">3:36</span>
+          <span class="vf-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+        <a class="vf-body" href="/tutorials/final-notice">
+          <h3>A final notice on your own letterhead</h3>
+          <p>When an invoice is badly late, send a one-page letter: your words, a pay-by date and a scan-to-pay code.</p>
+          <span class="vf-cta">Watch + transcript <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span>
+        </a>
+      </div>
+      <div class="vf-card vf-card--3">
+        <button type="button" class="vf-thumb" data-yt="u72gyYuJwzw" aria-label="Play: 0% payment plans on any open invoice (2:26)">
+          <img src="https://i.ytimg.com/vi/u72gyYuJwzw/maxresdefault.jpg?v=20261029" alt="0% payment plans on any open invoice, ShelfSpace video" loading="lazy" width="1280" height="720">
+          <span class="vf-tag">New</span><span class="vf-len">2:26</span>
+          <span class="vf-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+        <a class="vf-body" href="/tutorials/payment-plans">
+          <h3>0% payment plans on any open invoice</h3>
+          <p>The store sets it up from their payment link, you approve it, and every payment runs on schedule.</p>
+          <span class="vf-cta">Watch + transcript <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- VIDEO-STRIP:START (generated by scripts/video-strip.mjs, do not hand-edit) -->
+  <div class="vm reveal reveal-delay-2" aria-label="All 14 ShelfSpace videos">
+    <div class="vm-label">Every video on the channel · 14 and counting</div>
+      <div class="vm-row vm-row--a"><div class="vm-track"><a class="vm-tile" href="/tutorials/add-customer" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/J3pgX8e6U08/mqdefault.jpg?v=20261029" alt="Add a Customer, in a Few Steps" loading="lazy" width="320" height="180"><span class="vm-len">2:24</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">Add a Customer, in a Few Steps</span></a><a class="vm-tile" href="/tutorials/collections-activity" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/b0iIt54wpTI/mqdefault.jpg?v=20261029" alt="See What Your Team Did, and What It Got You" loading="lazy" width="320" height="180"><span class="vm-len">3:07</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">See What Your Team Did, and What It Got You</span></a><a class="vm-tile" href="/tutorials/rep-contacts" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/OsmKrxkH24E/mqdefault.jpg?v=20261029" alt="Keep Your Customer Contacts Right" loading="lazy" width="320" height="180"><span class="vm-len">1:43</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">Keep Your Customer Contacts Right</span></a><a class="vm-tile" href="/tutorials/connect-your-ai" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/QRDkjBqUFUM/mqdefault.jpg?v=20261029" alt="Connect Your Own AI to ShelfSpace" loading="lazy" width="320" height="180"><span class="vm-len">1:34</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">Connect Your Own AI to ShelfSpace</span></a><a class="vm-tile" href="/tutorials/reminder-emails" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/pOqRX3BUUR4/mqdefault.jpg?v=20261029" alt="Reminder Emails That Get You Paid" loading="lazy" width="320" height="180"><span class="vm-len">2:33</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">Reminder Emails That Get You Paid</span></a><a class="vm-tile" href="/tutorials/vendor-quickbooks-how-it-works" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/JmEHOiuVLwI/mqdefault.jpg?v=20261029" alt="How QuickBooks Works for Brands on ShelfSpace" loading="lazy" width="320" height="180"><span class="vm-len">3:41</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">How QuickBooks Works for Brands on ShelfSpace</span></a><a class="vm-tile" href="/tutorials/store-accounts" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/CAceceyy5Zs/mqdefault.jpg?v=20261029" alt="One Buyer, Many Stores: Give Each Store Its Own Account" loading="lazy" width="320" height="180"><span class="vm-len">2:47</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">One Buyer, Many Stores: Give Each Store Its Own Account</span></a><a class="vm-tile" href="/tutorials/payment-plans" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/u72gyYuJwzw/mqdefault.jpg?v=20261029" alt="ShelfSpace Payment Plans: 0% Plans on Wholesale Invoices" loading="lazy" width="320" height="180"><span class="vm-len">2:26</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">ShelfSpace Payment Plans: 0% Plans on Wholesale Invoices</span></a><a class="vm-tile" href="/tutorials/final-notice" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/h2BXg_DM-G8/mqdefault.jpg?v=20261029" alt="ShelfSpace Final Notice Letters: One Page, Your Letterhead" loading="lazy" width="320" height="180"><span class="vm-len">3:36</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">ShelfSpace Final Notice Letters: One Page, Your Letterhead</span></a><a class="vm-tile" href="/tutorials/ar-ai-phone-calls" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/5gNDgNgMw2g/mqdefault.jpg?v=20261029" alt="ShelfSpace AI Phone Calls: Get Paid Faster" loading="lazy" width="320" height="180"><span class="vm-len">2:19</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">ShelfSpace AI Phone Calls: Get Paid Faster</span></a><a class="vm-tile" href="/tutorials/rep-phone" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/Lj7AMVKEthw/mqdefault.jpg?v=20261029" alt="Your Reps Collect From Their Phone" loading="lazy" width="320" height="180"><span class="vm-len">1:59</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">Your Reps Collect From Their Phone</span></a><a class="vm-tile" href="/tutorials/shelfspace-hype" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/rCu5tQu_FGo/mqdefault.jpg?v=20261029" alt="ShelfSpace: Get Your Unpaid Invoices Paid" loading="lazy" width="320" height="180"><span class="vm-len">1:07</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">ShelfSpace: Get Your Unpaid Invoices Paid</span></a><a class="vm-tile" href="/tutorials/invoice-sales-rep" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/czeHbWt2vlk/mqdefault.jpg?v=20261029" alt="One Store, Several Reps" loading="lazy" width="320" height="180"><span class="vm-len">1:50</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">One Store, Several Reps</span></a><a class="vm-tile" href="/tutorials/get-paid-collect-overdue-invoices" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/89RRTXeqUtE/mqdefault.jpg?v=20261029" alt="Get Paid on Overdue Invoices" loading="lazy" width="320" height="180"><span class="vm-len">3:49</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">Get Paid on Overdue Invoices</span></a><a class="vm-tile" href="/tutorials/add-customer" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/J3pgX8e6U08/mqdefault.jpg?v=20261029" alt="Add a Customer, in a Few Steps" loading="lazy" width="320" height="180"><span class="vm-len">2:24</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">Add a Customer, in a Few Steps</span></a><a class="vm-tile" href="/tutorials/collections-activity" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/b0iIt54wpTI/mqdefault.jpg?v=20261029" alt="See What Your Team Did, and What It Got You" loading="lazy" width="320" height="180"><span class="vm-len">3:07</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">See What Your Team Did, and What It Got You</span></a><a class="vm-tile" href="/tutorials/rep-contacts" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/OsmKrxkH24E/mqdefault.jpg?v=20261029" alt="Keep Your Customer Contacts Right" loading="lazy" width="320" height="180"><span class="vm-len">1:43</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">Keep Your Customer Contacts Right</span></a><a class="vm-tile" href="/tutorials/connect-your-ai" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/QRDkjBqUFUM/mqdefault.jpg?v=20261029" alt="Connect Your Own AI to ShelfSpace" loading="lazy" width="320" height="180"><span class="vm-len">1:34</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">Connect Your Own AI to ShelfSpace</span></a><a class="vm-tile" href="/tutorials/reminder-emails" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/pOqRX3BUUR4/mqdefault.jpg?v=20261029" alt="Reminder Emails That Get You Paid" loading="lazy" width="320" height="180"><span class="vm-len">2:33</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">Reminder Emails That Get You Paid</span></a><a class="vm-tile" href="/tutorials/vendor-quickbooks-how-it-works" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/JmEHOiuVLwI/mqdefault.jpg?v=20261029" alt="How QuickBooks Works for Brands on ShelfSpace" loading="lazy" width="320" height="180"><span class="vm-len">3:41</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">How QuickBooks Works for Brands on ShelfSpace</span></a><a class="vm-tile" href="/tutorials/store-accounts" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/CAceceyy5Zs/mqdefault.jpg?v=20261029" alt="One Buyer, Many Stores: Give Each Store Its Own Account" loading="lazy" width="320" height="180"><span class="vm-len">2:47</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">One Buyer, Many Stores: Give Each Store Its Own Account</span></a><a class="vm-tile" href="/tutorials/payment-plans" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/u72gyYuJwzw/mqdefault.jpg?v=20261029" alt="ShelfSpace Payment Plans: 0% Plans on Wholesale Invoices" loading="lazy" width="320" height="180"><span class="vm-len">2:26</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">ShelfSpace Payment Plans: 0% Plans on Wholesale Invoices</span></a><a class="vm-tile" href="/tutorials/final-notice" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/h2BXg_DM-G8/mqdefault.jpg?v=20261029" alt="ShelfSpace Final Notice Letters: One Page, Your Letterhead" loading="lazy" width="320" height="180"><span class="vm-len">3:36</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">ShelfSpace Final Notice Letters: One Page, Your Letterhead</span></a><a class="vm-tile" href="/tutorials/ar-ai-phone-calls" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/5gNDgNgMw2g/mqdefault.jpg?v=20261029" alt="ShelfSpace AI Phone Calls: Get Paid Faster" loading="lazy" width="320" height="180"><span class="vm-len">2:19</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">ShelfSpace AI Phone Calls: Get Paid Faster</span></a><a class="vm-tile" href="/tutorials/rep-phone" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/Lj7AMVKEthw/mqdefault.jpg?v=20261029" alt="Your Reps Collect From Their Phone" loading="lazy" width="320" height="180"><span class="vm-len">1:59</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">Your Reps Collect From Their Phone</span></a><a class="vm-tile" href="/tutorials/shelfspace-hype" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/rCu5tQu_FGo/mqdefault.jpg?v=20261029" alt="ShelfSpace: Get Your Unpaid Invoices Paid" loading="lazy" width="320" height="180"><span class="vm-len">1:07</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">ShelfSpace: Get Your Unpaid Invoices Paid</span></a><a class="vm-tile" href="/tutorials/invoice-sales-rep" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/czeHbWt2vlk/mqdefault.jpg?v=20261029" alt="One Store, Several Reps" loading="lazy" width="320" height="180"><span class="vm-len">1:50</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">One Store, Several Reps</span></a><a class="vm-tile" href="/tutorials/get-paid-collect-overdue-invoices" tabindex="-1"><span class="vm-img"><img src="https://i.ytimg.com/vi/89RRTXeqUtE/mqdefault.jpg?v=20261029" alt="Get Paid on Overdue Invoices" loading="lazy" width="320" height="180"><span class="vm-len">3:49</span><span class="vm-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="vm-t">Get Paid on Overdue Invoices</span></a></div></div>
+  </div>
+  <div class="vf-foot reveal">
+    <a href="/tutorials">Browse all 14 tutorials <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+  </div>
+  <!-- VIDEO-STRIP:END -->
+</section>
+
+<!-- SECTION 7: FAQ -->
+<section class="faq-section">
+  <div class="faq-header">
+    <div class="section-label reveal">FAQ</div>
+    <h2 class="section-title reveal">Frequently asked questions</h2>
+  </div>
+  <div class="faq-list">
+    <details>
+      <summary>How do you collect my money?</summary>
+      <p>The same way a great AR department would, in your name. Every open invoice goes out with a one-click Pay Now link. Then every past-due store gets a steady schedule of reminders until it pays, plus a polite phone call or a one-page final notice for the old ones. We answer the store replies, and your reps get a list every Monday of who owes what. You never chase an invoice again.</p>
+    </details>
+    <details>
+      <summary>How do stores pay me?</summary>
+      <p>From the Pay Now link in the email: an ACH bank transfer or a digital check, straight from the store's own bank account. No login and no card fees. A store that can't pay it all at once can set up an interest-free payment plan. The money goes straight to you. We never hold it.</p>
+    </details>
+    <details>
+      <summary>How much does it cost?</summary>
+      <p>A flat monthly price set by the size of your brand, never a cut of what we collect. We quote it on a 30-minute call, after we've looked at your past-due invoices. Your first 30 days are free, with no contract. And we guarantee to reduce your outstanding AR by 25%, or it's free.</p>
+    </details>
+    <details>
+      <summary>How hard is it to get started?</summary>
+      <p>Not hard at all. Simply upload an invoice and click &ldquo;Collect&rdquo;. That&#39;s it.</p>
+    </details>
+    <details>
+      <summary>What are the next steps?</summary>
+      <p>Book a 30-minute call with Chris. We'll look at your past-due invoices together, show you what's collectable, and give you a price. If it's a fit, you upload an invoice, click “Collect”, and we take it from there.</p>
+      <a class="faq-go" href="/contact?cta=cannabis-inline">Book the call <span aria-hidden="true">&rarr;</span></a>
+    </details>
+  </div>
+</section>
+
+
+
+<style>
+/* ===== HOMEPAGE HERO v2 (10/27/2026) — fintech composition: left-aligned display type, live "paid to brands"
+   eyebrow, mint mesh, glossy CTA + quiet watch row, layered invoice stack + payment toast, results sheet overlap.
+   The first block is the phone build (and the shared look); the min-width block below re-sizes it for desktop. ===== */
+@media all {
+  html body .hero--motion { padding: 96px 20px 56px; background:
+      radial-gradient(120% 60% at 100% 0%, rgba(149,213,178,0.38) 0%, rgba(149,213,178,0) 60%),
+      radial-gradient(90% 50% at 0% 100%, rgba(64,145,108,0.16) 0%, rgba(64,145,108,0) 70%),
+      var(--white); }
+  html body .hero--motion .hero-grid-lines { opacity: 0.05; background-size: 40px 40px;
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 55%); mask-image: linear-gradient(180deg, #000 0%, transparent 55%); }
+  html body .hero--motion .hero-content { text-align: left; }
+  html body .hm-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; padding: 6px 12px 6px 10px;
+      border-radius: 999px; background: rgba(255,255,255,0.75); border: 1px solid var(--green-light);
+      box-shadow: 0 4px 14px -6px rgba(27,67,50,0.25); font-size: 13px; font-weight: 500;
+      color: var(--slate-600); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.1s both; }
+  html body .hm-eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-mid); box-shadow: 0 0 0 0 rgba(64,145,108,0.6); animation: hmPing 2s ease-out infinite; }
+  html body .hm-h1 { font-size: clamp(48px, 14vw, 60px) !important; line-height: 0.94 !important; letter-spacing: -2.6px !important; margin-bottom: 16px !important; text-align: left; }
+  html body .hm-h1 em { background: linear-gradient(100deg, var(--green-mid) 0%, #2d9d6a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 2px; }
+  html body .hero--motion .hm-sub { margin: 0 0 32px; font-size: 18px; line-height: 1.45; max-width: 30ch; color: var(--slate-600); }
+  html body .hero--motion .hero-actions { margin: 0; max-width: none; }
+  /* Get Paid: glossy depth, label left + arrow chip right, a sheen that sweeps every few seconds */
+  html body .hero--motion .hero-actions .btn-primary { position: relative; overflow: hidden; justify-content: space-between; min-height: 60px;
+      padding: 8px 8px 8px 24px; border-radius: 18px; font-size: 18px; font-weight: 700; letter-spacing: -0.2px;
+      background: linear-gradient(180deg, #2a6a50 0%, var(--green-deep) 55%, #143528 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -2px 0 rgba(0,0,0,0.18), 0 16px 32px -12px rgba(27,67,50,0.6), 0 2px 6px rgba(27,67,50,0.2);
+      transition: transform .15s ease, box-shadow .2s; -webkit-tap-highlight-color: transparent; }
+  html body .hero--motion .hero-actions .btn-primary:active { transform: scale(0.98); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 8px 18px -10px rgba(27,67,50,0.6); }
+  html body .hero--motion .hero-actions .btn-primary svg { width: 44px; height: 44px; padding: 13px; box-sizing: border-box; border-radius: 13px;
+      background: var(--green-accent); color: var(--green-deep); flex: none; }
+  html body .hero--motion .hero-actions .btn-primary::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+      background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-20deg); animation: hmSheen 4.5s ease-in-out 1.6s infinite; pointer-events: none; }
+  @keyframes hmSheen { 0% { left: -60%; } 30%, 100% { left: 130%; } }
+
+  /* Watch: a quiet text row under the button, not a second button */
+  html body .hm-watch { margin-top: 12px; min-height: 44px; padding: 4px 4px 4px 0; gap: 12px; border: 0; background: transparent; box-shadow: none;
+      font-size: 15px; font-weight: 600; color: var(--green-deep); }
+  html body .hm-watch:hover { transform: none; box-shadow: none; }
+  html body .hm-watch-play { position: relative; width: 36px; height: 36px; background: var(--white); border: 1px solid var(--green-light);
+      box-shadow: 0 6px 16px -6px rgba(27,67,50,0.4); }
+  html body .hm-watch-play::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--green-accent); animation: hmRing 2.4s ease-out infinite; }
+  html body .hm-watch-play svg { fill: var(--green-deep); }
+  html body .hm-watch-len { margin-left: -4px; }
+  @keyframes hmRing { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.55); opacity: 0; } }
+  html body .hero--motion .hero-split { gap: 48px; align-items: stretch; }
+
+  /* the stack: two ghost invoices peeking above the live one */
+  html body .hm-stage { padding-top: 24px; }
+  html body .hm-glow { inset: 0 -20px -24px; background: radial-gradient(60% 55% at 50% 60%, rgba(64,145,108,0.38), rgba(64,145,108,0) 72%); filter: blur(14px); }
+  html body .hm-ghost { display: block; position: absolute; left: 0; right: 0; height: 120px; border-radius: 20px; background: #163a2b;
+      box-shadow: 0 18px 40px -16px rgba(27,67,50,0.45); }
+  html body .hm-ghost--1 { top: 12px; transform: scaleX(0.93); background: linear-gradient(180deg, #2f6b51 0%, #1d4a37 100%); }
+  html body .hm-ghost--2 { top: 0; transform: scaleX(0.86); background: linear-gradient(180deg, #a9d8bf 0%, #7fb89b 100%); box-shadow: none; }
+  html body .hm-card { padding: 20px 20px 22px; border-radius: 20px;
+      background: linear-gradient(160deg, #15392a 0%, #0c241a 100%); }
+  html body .hm-card-top { font-size: 13px; letter-spacing: 0.1px; }
+  html body .hm-card-num { font-size: clamp(38px, 11vw, 46px); margin: 10px 0 16px; letter-spacing: -1.5px; }
+
+  /* toast: drops in over the card's top edge when the stamp lands */
+  html body .hm-toast { display: flex; align-items: center; gap: 12px; position: absolute; z-index: 3; top: 0; right: -4px; left: auto;
+      padding: 10px 16px 10px 10px; border-radius: 16px; background: var(--white); border: 1px solid rgba(149,213,178,0.7);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 18px 40px -12px rgba(27,67,50,0.45);
+      opacity: 0; transform: translateY(-14px) scale(0.96); transition: opacity .35s, transform .5s cubic-bezier(0.34,1.56,0.64,1); pointer-events: none; }
+  html body .hm-stage:has(.hm-card.done) .hm-toast { opacity: 1; transform: translateY(-30px) rotate(-1.5deg) scale(1); transition-delay: .25s; }
+  html body .hm-toast-ic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; background: var(--green-accent); color: #0f2a1f; }
+  html body .hm-toast-ic svg { width: 16px; height: 16px; }
+  html body .hm-toast-txt { display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+  html body .hm-toast-txt b { font-size: 14px; color: var(--green-deep); }
+  html body .hm-toast-txt span { font: 400 12px/1.2 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--slate-500); }
+  html body .hm-caption { margin-top: 16px; }
+  html body .hm-eyebrow-num { font: 700 13px/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--green-deep); }
+  /* the results block slides up over the hero like an app sheet */
+  html body .hero--motion { padding-bottom: 80px; }
+  html body .hero--motion + .cs-v2 { position: relative; z-index: 2; margin-top: -32px; border-radius: 28px 28px 0 0; overflow: hidden; box-shadow: 0 -18px 40px -24px rgba(27,67,50,0.45); }
+  @keyframes hmPing { 0% { box-shadow: 0 0 0 0 rgba(64,145,108,0.55); } 80%,100% { box-shadow: 0 0 0 8px rgba(64,145,108,0); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .hm-eyebrow, html body .hm-eyebrow-dot, html body .hm-toast, html body .hero--motion .hero-actions .btn-primary::after, html body .hm-watch-play::after { animation: none !important; transition: none !important; }
+}
+@media (min-width: 641px) {
+  html body .hero--motion { min-height: 0; padding: 136px 48px 128px; background:
+      radial-gradient(55% 70% at 85% 30%, rgba(149,213,178,0.42) 0%, rgba(149,213,178,0) 65%),
+      radial-gradient(45% 60% at 0% 100%, rgba(64,145,108,0.14) 0%, rgba(64,145,108,0) 70%),
+      var(--white); }
+  html body .hero--motion .hero-grid-lines { background-size: 80px 80px; -webkit-mask-image: radial-gradient(70% 80% at 50% 40%, #000 0%, transparent 80%); mask-image: radial-gradient(70% 80% at 50% 40%, #000 0%, transparent 80%); }
+  html body .hero--motion .hero-split { gap: 80px; align-items: center; }
+  html body .hm-eyebrow { margin-bottom: 24px; padding: 8px 16px 8px 12px; font-size: 14px; }
+  html body .hm-eyebrow-num { font-size: 14px; }
+  html body .hm-h1 { font-size: var(--display-size) !important; line-height: 0.95 !important; letter-spacing: -3px !important; margin-bottom: 24px !important; }
+  html body .hero--motion .hm-sub { font-size: 20px; max-width: 34ch; margin: 0 0 40px; min-height: 0; }
+  html body .hero--motion .hero-actions { flex-direction: row; justify-content: flex-start; width: auto; }
+  html body .hero--motion .hero-actions .btn-primary { width: auto; min-width: 280px; gap: 48px; min-height: 64px; padding: 8px 8px 8px 28px; font-size: 19px; }
+  html body .hero--motion .hero-actions .btn-primary svg { width: 48px; height: 48px; padding: 14px; border-radius: 14px; transition: transform .25s; }
+  html body .hero--motion .hero-actions .btn-primary:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -2px 0 rgba(0,0,0,0.18), 0 22px 40px -12px rgba(27,67,50,0.65), 0 2px 6px rgba(27,67,50,0.2); }
+  html body .hero--motion .hero-actions .btn-primary:hover svg { transform: translateX(3px); }
+  html body .hm-watch { margin-top: 20px; font-size: 16px; }
+  html body .hm-watch:hover .hm-watch-play { transform: scale(1.08); }
+  html body .hm-watch-play { width: 40px; height: 40px; transition: transform .25s; }
+  html body .hm-stage { padding-top: 40px; }
+  html body .hm-glow { inset: -40px -40px -60px; }
+  html body .hm-ghost { height: 180px; border-radius: 28px; }
+  html body .hm-ghost--1 { top: 18px; }
+  html body .hm-card { padding: 32px 36px 36px; border-radius: 28px; }
+  html body .hm-card-top { font-size: 15px; }
+  html body .hm-card-num { font-size: clamp(44px, 5.4vw, 68px); margin: 18px 0 24px; letter-spacing: -2px; }
+  html body .hm-toast { right: -28px; padding: 14px 22px 14px 14px; gap: 14px; border-radius: 18px; }
+  html body .hm-stage:has(.hm-card.done) .hm-toast { transform: translateY(-36px) rotate(-1.5deg) scale(1); }
+  html body .hm-toast-ic { width: 40px; height: 40px; border-radius: 12px; }
+  html body .hm-toast-ic svg { width: 18px; height: 18px; }
+  html body .hm-toast-txt b { font-size: 16px; }
+  html body .hm-toast-txt span { font-size: 13px; }
+  html body .hm-caption { margin-top: 24px; }
+  html body .hero--motion + .cs-v2 { margin-top: -48px; border-radius: 40px 40px 0 0; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  html body .hero--motion .hero-split { align-items: stretch; gap: 64px; }
+  html body .hm-stage { max-width: 560px; width: 100%; align-self: center; }
+  html body .hm-toast { right: -12px; }
+  html body .hero--motion .hero-actions { align-items: flex-start; }
+  html body .hm-h1 { font-size: clamp(56px, 9vw, 72px) !important; }
+  html body .hero--motion .hm-sub { max-width: 30ch; }
+}
+</style>
+
+<style>
+/* ===== HOMEPAGE SECTION SEAMS (10/27/2026) — dark blocks are rounded panels that overlap their neighbours (same
+   move as the hero → results sheet); light sections fade into each other instead of meeting at a hard line. ===== */
+html body .hero--motion + .cs-v2 { border-radius: 40px; margin-bottom: -40px; }
+html body .tq { position: relative; z-index: 1; padding-top: 152px;
+    background: linear-gradient(180deg, var(--green-ghost) 0%, var(--green-ghost) 60%, var(--white) 100%); }
+html body .tq ~ .brand-ticker { position: relative; z-index: 1; max-width: 1344px; width: calc(100% - 48px); margin: 0 auto; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 24px 48px -24px rgba(27,67,50,0.5); }
+html body .vf-band { background: linear-gradient(180deg, var(--white) 0, var(--slate-50) 160px, var(--slate-50) calc(100% - 160px), var(--white) 100%); }
+html body .faq-section { background: var(--white); }
+html body > footer { border-radius: 40px 40px 0 0; }
+@media (max-width: 640px) {
+  html body .hero--motion + .cs-v2 { border-radius: 28px; margin-bottom: -28px; }
+  html body .tq { padding-top: 92px; }
+  html body .tq ~ .brand-ticker { width: calc(100% - 40px); border-radius: 20px; }
+  html body .tq ~ .brand-ticker .brand-ticker-label { white-space: nowrap; letter-spacing: 1.2px; font-size: 10px; gap: 8px; }
+  html body .tq ~ .brand-ticker .brand-ticker-label::before, html body .tq ~ .brand-ticker .brand-ticker-label::after { width: 16px; }
+  html body .vf-band { background: linear-gradient(180deg, var(--white) 0, var(--slate-50) 96px, var(--slate-50) calc(100% - 96px), var(--white) 100%); }
+  html body > footer { border-radius: 28px 28px 0 0; }
+}
+@media (max-width: 360px) { html body .tq ~ .brand-ticker .brand-ticker-label::before, html body .tq ~ .brand-ticker .brand-ticker-label::after { display: none; } }
+</style>
+
+<style>
+/* ===== HOME "Upgrade your business" in the 10/27 button style: glossy white on the dark panel, dark chip with a mint
+   arrow, sheen sweep (CLAUDE.md § Page style). ===== */
+html body .cs-cta .proof-cta-big { position: relative; overflow: hidden; justify-content: space-between; gap: 40px; padding: 12px 12px 12px 40px; border-radius: 24px;
+    font-size: clamp(24px, 2.8vw, 36px); background: linear-gradient(180deg, #ffffff 0%, #f3fbf6 60%, #e2f3e9 100%);
+    box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(27,67,50,0.12), 0 24px 50px -18px rgba(0,0,0,0.55); }
+html body .cs-cta .proof-cta-big:hover { background: linear-gradient(180deg, #ffffff 0%, #f0faf4 60%, #d8eee1 100%); transform: translateY(-3px); }
+html body .cs-cta .proof-cta-big svg { width: 72px; height: 72px; padding: 22px; box-sizing: border-box; border-radius: 18px; background: var(--green-deep); color: var(--green-accent); transition: transform .25s; }
+html body .cs-cta .proof-cta-big:hover svg { transform: translateX(3px); }
+html body .cs-cta .proof-cta-big::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+    background: linear-gradient(100deg, rgba(149,213,178,0) 0%, rgba(149,213,178,0.35) 50%, rgba(149,213,178,0) 100%);
+    transform: skewX(-20deg); animation: hmSheen2 4.5s ease-in-out 1.6s infinite; }
+@keyframes hmSheen2 { 0% { left: -60%; } 30%, 100% { left: 130%; } }
+@media (max-width: 640px) {
+  html body .cs-cta .proof-cta-big { width: 100%; padding: 8px 8px 8px 24px; gap: 16px; border-radius: 20px; font-size: clamp(19px, 5.6vw, 22px); }
+  html body .cs-cta .proof-cta-big svg { width: 52px; height: 52px; padding: 16px; border-radius: 14px; }
+}
+@media (max-width: 360px) {
+  html body .cs-cta .proof-cta-big { font-size: 17px; padding: 6px 6px 6px 18px; gap: 10px; }
+  html body .cs-cta .proof-cta-big svg { width: 44px; height: 44px; padding: 13px; border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { html body .cs-cta .proof-cta-big::after { animation: none; display: none; } }
+</style>
+
+<!-- FOOTER -->
+<style>
+/* ===== HOMEPAGE PHONE PASS (10/22/2026) — layout/size only; copy + sections unchanged ===== */
+@media (max-width: 640px) {
+  :root { --display-size: clamp(34px, 9.4vw, 40px); } /* still ONE variable: hero H1, quotes, trust heading, guarantee line, "Watch it work" */
+
+  /* Spacing on phones = one 8px scale: 20px side gutter · 64px section padding · 32px between groups ·
+     16–24px inside a group · a heading sits closer to what it introduces than to what came before it. */
+
+  /* hero: toggle / headline + subline / CTA / card = four groups, 32-40px apart; clears the header by 32px */
+  .hero--motion { min-height: 0; padding: 104px 20px 48px; }
+  .hm-h1 { letter-spacing: -1.6px !important; margin-bottom: 16px !important; }
+  .hero--motion .hm-sub { font-size: 17px; line-height: 1.5; margin-bottom: 32px; }
+  .hero--motion .hero-actions { align-items: stretch; width: 100%; max-width: 340px; margin: 0 auto; gap: 0; }
+  .hero--motion .hero-actions .btn-primary { justify-content: center; min-height: 54px; width: 100%; }
+  .hero--motion .hero-split { gap: 40px; }
+  /* invoice card: compact so the whole hero, card included, fits the first screen */
+  .hm-glow { inset: -12px 0; }
+  .hm-card { padding: 18px 20px 20px; border-radius: 20px; }
+  .hm-card-num { font-size: clamp(34px, 10vw, 42px); margin: 8px 0 14px; letter-spacing: -1px; }
+  .hm-status > span { font-size: clamp(22px, 6.4vw, 28px); padding: 8px 14px; border-radius: 12px; }
+  .hm-paid, .hm-card.show-store .hm-paid { font-size: clamp(26px, 7.6vw, 32px) !important; padding: 8px 18px !important; }
+  .hm-caption { margin-top: 12px; }
+
+  /* scroll-in: shorter slide on phones */
+  .reveal { transform: translateY(20px); transition-duration: .6s; }
+  .reveal.is-visible { transform: none; }
+
+
+  /* testimonials: arrows in a thumb row under the quote, 44px */
+  .tq { padding: 64px 20px; }
+  .tq-stage { padding: 32px 24px 92px; }
+  .tq-panel { justify-content: flex-start; }
+  .tq-arrow { top: auto; bottom: 24px; margin-top: 0; width: 44px; height: 44px; }
+  .tq-arrow svg { width: 18px; height: 18px; }
+  .tq-arrow--prev { left: 24px; right: auto; }
+  .tq-arrow--next { left: 80px; right: auto; }
+  .tq-arrow--prev:hover, .tq-arrow--next:hover { transform: none; }
+  .tq-who { padding-right: 0; margin-top: auto; } /* name + logo sit on the card's bottom row; the quote stays up top */
+  .tq-q { margin-bottom: 32px; }
+  .tq-tabs { margin-top: 24px; gap: 8px; }
+  .tq-tab { height: 60px; }
+
+  /* trust */
+  .tb { padding: 64px 20px; }
+  .tb-h { margin-bottom: 32px; }
+  .tb-grid { gap: 16px; }
+  .tb-card { padding: 24px; }
+  .tb-me { padding: 24px; }
+  .tb-li { width: 44px; height: 44px; }
+  .tb-edu img { filter: brightness(0) invert(1); } /* drop-shadow() here made WebKit paint a garbage tile beside the photo */
+
+  /* case studies: swipe with a visible peek, no arrows over the text */
+  .case-grid-wrap .case-arrow { display: none; }
+  .cs-v2 { padding: 64px 0; }
+  .cs-cta .proof-cta-big { max-width: calc(100vw - 40px); font-size: clamp(18px, 5.6vw, 22px); padding: 22px 22px; }
+  .cs-cta { margin: 32px 0 16px; }
+  .cs-v2 .case-studies-header { margin-bottom: 24px; }
+  .cs-stats { margin: 0 auto 40px; gap: 16px; }
+  .cs-stat { padding: 24px; }
+  .case-grid, .cs-v2 .case-grid { -webkit-mask-image: none; mask-image: none; padding: 8px 20px 24px; gap: 16px; scroll-padding: 0 20px; }
+  .case-card, .cs-v2 .case-card { min-width: calc(100vw - 72px); max-width: calc(100vw - 72px); padding: 28px 24px 24px; }
+  .case-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .case-grid-mobile-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+  .cs-stats { padding: 0 20px; }
+  .cs-v2 .case-studies-header { padding-left: 20px; padding-right: 20px; }
+
+  /* videos */
+  .vf-band { padding: 64px 0; }
+  .vf-inner { padding: 0 20px; }
+  .vf-head { margin-bottom: 32px; }
+  .vf-grid { gap: 24px; }
+  .vf-body, .vf-card--1 .vf-body { padding: 24px; }
+  .vf-foot { margin-top: 32px; }
+  .vf-body p { font-size: 15px; }
+  .vf-cta { min-height: 44px; }
+  .vm-label { padding: 0 20px; margin-bottom: 16px; letter-spacing: 1.5px; line-height: 1.6; }
+  .vf-foot a { min-height: 52px; }
+
+  /* FAQ */
+  .faq-section { padding: 64px 20px; }
+  .faq-section .section-label { margin-bottom: 12px; }
+  .faq-section .section-title { margin-bottom: 32px; }
+  .faq-section .faq-header { margin-bottom: 0; }
+  .faq-go { min-height: 44px; }
+
+}
+</style>
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="/" class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="12" y1="3" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/><polyline points="5,7 12,3 19,7"/><polyline points="3,13 5,7 7,13"/><polyline points="17,13 19,7 21,13"/><path d="M3 13a2 2 0 0 0 4 0"/><path d="M17 13a2 2 0 0 0 4 0"/></svg>
+        </div>
+        <span class="nav-logo-text">ShelfSpace<sup class="nav-logo-tm">™</sup></span>
+      </a>
+      <p>Software and automation that runs your operations.</p>
+      <p class="footer-phone">Questions? <a href="sms:+19713194085?&amp;body=Hi%20Chris%2C%20I%20have%20a%20question%20about%20ShelfSpace.">Text Chris now: 971-319-4085</a></p>
+    </div>
+    <div class="footer-col"><h3>What we build</h3><ul><li><a href="/custom-software">Custom Software</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/expenses">Expenses</a></li><li><a href="/payments">Payments</a></li><li><a href="/connect-your-ai">Connect Your AI</a></li><li><a href="/security">Security</a></li></ul></div>
+    <div class="footer-col"><h3>Cannabis</h3><ul><li><a href="/cannabis">Cannabis Overview</a></li><li><a href="/accounts-receivable">Accounts Receivable</a></li><li><a href="/collections">Collections</a></li><li><a href="/ai-calls">AI Calls</a></li><li><a href="/payment-plans">Payment Plans</a></li><li><a href="/accounts-payable">Accounts Payable</a></li><li><a href="/features">Features</a></li></ul></div>
+    <div class="footer-col"><h3>Resources</h3><ul><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/docs">Docs</a></li><li><a href="/how-to">Guides</a></li><li><a href="/tutorials">Tutorials</a></li><li><a href="/tools">Free tools</a></li></ul></div>
+    <div class="footer-col"><h3>Company</h3><ul><li><a href="/about">About</a></li><li><a href="/vendors">For Vendors</a></li><li><a href="/for-bookkeepers">For Bookkeepers</a></li><li><a href="/contact">Contact</a></li><li><a href="mailto:support@shelfspace.pro">Support</a></li><li><a href="https://ourshelf.space/login">Login</a></li><li><a href="https://linkedin.com/company/shelfspace-pro" target="_blank" rel="noopener" class="footer-social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 ShelfSpace Technologies Inc.</p>
+    <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin:12px 0;"><img src="/metrc-logo-v2.png" alt="Metrc" style="height:16px;opacity:0.4;filter:brightness(0) invert(1);vertical-align:middle;" loading="lazy"><span style="font-size:11px;color:rgba(255,255,255,0.35);line-height:1;">Certified Metrc Third-Party Vendor</span></div>
+    <div class="footer-bottom-links">
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var nav = document.getElementById('nav');
+  var hero = document.querySelector('.hero');
+  var heroContent = document.querySelector('.hero-content');
+  var proofSection = document.querySelector('.proof-cta');
+
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isMobile = window.innerWidth < 900;
+  var ticking = false;
+
+  /* Reveals */
+  var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); });
+
+  /* Counter Animation */
+  function animateCounter(el, target, suffix, duration) {
+    var start = null;
+    function step(timestamp) {
+      if (!start) start = timestamp;
+      var progress = Math.min((timestamp - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = Math.floor(eased * target);
+      el.textContent = '$' + current.toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+
+  /* Proof stats counters */
+  var statsAnimated = false;
+  var statsSection = document.querySelector('.proof-cta-stats');
+  if (statsSection) {
+    var statsObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting && !statsAnimated) {
+          statsAnimated = true;
+          var nums = statsSection.querySelectorAll('[data-target]');
+          nums.forEach(function(el) {
+            var target = parseInt(el.dataset.target, 10);
+            var suffix = el.dataset.suffix || '';
+            animateCounter(el, target, suffix, 1500);
+          });
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    statsObserver.observe(statsSection);
+  }
+
+  /* Scroll handler */
+  function onScroll() {
+    var scrollY = window.scrollY;
+    var docHeight = document.body.scrollHeight - window.innerHeight;
+
+    nav.classList.toggle('scrolled', scrollY > 20);
+
+    var progress = docHeight > 0 ? scrollY / docHeight : 0;
+    document.querySelector('.nav-progress').style.transform = 'scaleX(' + progress + ')';
+
+    if (prefersReduced || isMobile) return;
+
+    /* Hero parallax */
+    if (hero && scrollY < hero.offsetHeight) {
+      var layers = hero.querySelectorAll('.hero-parallax-layer');
+      layers.forEach(function(layer) {
+        var speed = parseFloat(layer.dataset.speed) || 0.2;
+        layer.style.transform = 'translateY(' + (scrollY * speed) + 'px)';
+      });
+      var fade = 1 - (scrollY / (hero.offsetHeight * 0.6));
+      if (heroContent) {
+        heroContent.style.opacity = Math.max(fade, 0);
+        heroContent.style.transform = 'translateY(' + (scrollY * 0.15) + 'px)';
+      }
+    }
+
+    /* Section parallax */
+    if (proofSection) {
+      var wh = window.innerHeight;
+      var rect = proofSection.getBoundingClientRect();
+      if (rect.bottom >= 0 && rect.top <= wh) {
+        var center = rect.top + rect.height / 2 - wh / 2;
+        proofSection.style.setProperty('--parallax-y', (center * 0.08) + 'px');
+      }
+    }
+  }
+
+  window.addEventListener('scroll', function() {
+    if (!ticking) {
+      requestAnimationFrame(function() { onScroll(); ticking = false; });
+      ticking = true;
+    }
+  }, { passive: true });
+  onScroll();
+
+  window.addEventListener('resize', function() {
+    isMobile = window.innerWidth < 900;
+  });
+
+  /* Case study filters */
+  var filters = document.querySelectorAll('.case-filter');
+  var cards = document.querySelectorAll('.case-card');
+  var caseGrid = document.querySelector('.case-grid');
+  var arrowLeft = document.querySelector('.case-arrow--left');
+  var arrowRight = document.querySelector('.case-arrow--right');
+
+  filters.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      filters.forEach(function(f) { f.classList.remove('active'); });
+      btn.classList.add('active');
+      var filter = btn.dataset.filter;
+      cards.forEach(function(card) {
+        var also = (card.dataset.also || '').split(' ');
+        if (filter === 'all' || card.dataset.category === filter || also.indexOf(filter) !== -1) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      caseGrid.scrollTo({ left: 0 });
+      updateArrows();
+    });
+  });
+
+  /* Case study arrows */
+  function caseStep() {
+    var c = caseGrid && caseGrid.querySelector('.case-card:not(.hidden)');
+    return c ? c.offsetWidth + (parseFloat(getComputedStyle(caseGrid).columnGap) || 0) : 364;
+  }
+  function updateArrows() {
+    if (!caseGrid || !arrowLeft || !arrowRight) return;
+    caseGrid.classList.remove('is-fit');
+    var fits = caseGrid.scrollWidth <= caseGrid.offsetWidth + 2;
+    caseGrid.classList.toggle('is-fit', fits);
+    arrowLeft.style.display = arrowRight.style.display = fits ? 'none' : '';
+    arrowLeft.classList.toggle('is-hidden', caseGrid.scrollLeft < 10);
+    arrowRight.classList.toggle('is-hidden', caseGrid.scrollLeft + caseGrid.offsetWidth >= caseGrid.scrollWidth - 10);
+  }
+  if (caseGrid) {
+    caseGrid.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows);
+    updateArrows();
+  }
+  if (arrowLeft) {
+    arrowLeft.addEventListener('click', function() {
+      caseGrid.scrollBy({ left: -caseStep(), behavior: 'smooth' });
+    });
+  }
+  if (arrowRight) {
+    arrowRight.addEventListener('click', function() {
+      caseGrid.scrollBy({ left: caseStep(), behavior: 'smooth' });
+    });
+  }
+
+  /* Case study auto-scroll */
+  var caseAutoInterval = null;
+  var caseUserScrolled = false;
+  function startCaseAutoScroll() {
+    if (prefersReduced) return;
+    caseAutoInterval = setInterval(function() {
+      if (!caseGrid || caseUserScrolled) return;
+      if (caseGrid.scrollLeft + caseGrid.offsetWidth >= caseGrid.scrollWidth - 10) {
+        caseGrid.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        caseGrid.scrollBy({ left: caseStep(), behavior: 'smooth' });
+      }
+    }, 4000);
+  }
+  if (caseGrid) {
+    caseGrid.addEventListener('mouseenter', function() { caseUserScrolled = true; });
+    caseGrid.addEventListener('touchstart', function() { caseUserScrolled = true; }, { passive: true });
+    startCaseAutoScroll();
+  }
+  if (arrowLeft) arrowLeft.addEventListener('click', function() { caseUserScrolled = true; });
+  if (arrowRight) arrowRight.addEventListener('click', function() { caseUserScrolled = true; });
+
+  /* Close mobile nav on outside click */
+  document.addEventListener('click', function(e) {
+    var navLinks = document.querySelector('.nav-links');
+    if (navLinks && navLinks.classList.contains('mobile-open') && !e.target.closest('.nav-links') && !e.target.closest('.nav-hamburger')) {
+      navLinks.classList.remove('mobile-open');
+    }
+  });
+})();
+</script>
+<script>
+(function() {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The hero button plays the video in a popup right where you are (no scroll down the page).
+  var vbox = document.createElement('div');
+  vbox.className = 'hm-vbox';
+  vbox.setAttribute('role', 'dialog');
+  vbox.setAttribute('aria-modal', 'true');
+  vbox.setAttribute('aria-label', 'ShelfSpace in 60 seconds');
+  vbox.innerHTML = '<button type="button" class="hm-vbox-close" aria-label="Close video">&times;</button><div class="hm-vbox-frame"></div>';
+  document.body.appendChild(vbox);
+  var vframe = vbox.querySelector('.hm-vbox-frame');
+  function closeVbox() { vbox.classList.remove('open'); vframe.innerHTML = ''; }
+  vbox.addEventListener('click', function(e) { if (e.target === vbox || e.target.classList.contains('hm-vbox-close')) closeVbox(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && vbox.classList.contains('open')) closeVbox(); });
+  document.querySelectorAll('.hm-watch[data-watch]').forEach(function(w) {
+    w.addEventListener('click', function() {
+      vframe.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + w.getAttribute('data-watch') + '?autoplay=1&rel=0&modestbranding=1" title="ShelfSpace in 60 seconds" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      vbox.classList.add('open');
+    });
+  });
+  document.querySelectorAll('.vf-thumb[data-yt]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      if (btn.classList.contains('playing')) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1';
+      f.title = btn.getAttribute('aria-label').replace(/^Play: /, '');
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      btn.classList.add('playing');
+      btn.appendChild(f);
+    });
+  });
+
+  function countUp(el) {
+    var to = parseFloat(el.getAttribute('data-cs-count')), dec = +(el.getAttribute('data-cs-dec') || 0);
+    var fmt = function(v) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); };
+    if (reduced) { el.textContent = fmt(to); return; }
+    var t0 = null;
+    (function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / 1600);
+      el.textContent = fmt(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+  var nums = document.querySelectorAll('[data-cs-count]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es) {
+      es.forEach(function(e) { if (e.isIntersecting) { countUp(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    nums.forEach(function(n) { if (!reduced) n.textContent = '0'; io.observe(n); });
+  } else nums.forEach(function(n) { n.textContent = n.getAttribute('data-cs-count'); });
+})();
+</script>
+<script defer src="/shelfiq-widget.js"></script>
+<script>
+/* Hero: brand-only since 10/24/2026 (the dispensary side + switcher were removed) + one looping motion on the card. */
+(function () {
+  var hero = document.querySelector('.hero--motion');
+  if (!hero) return;
+  function setSide(side) { hero.setAttribute('data-persona', side); restart(); }
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timer = null, visible = true;
+  function card() { return hero.querySelector('.hm-card.show-' + hero.getAttribute('data-persona')); }
+  function money(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function set(c, done) {
+    c.classList.toggle('done', done);
+    var num = c.querySelector('[data-to]');
+    if (!num) return;
+    var from = +num.getAttribute('data-from'), to = +num.getAttribute('data-to');
+    if (!done || reduced) { num.textContent = money(done ? to : from); return; }
+    var t0 = null;
+    (function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / 900, 1), e = 1 - Math.pow(1 - p, 3);
+      num.textContent = money(Math.round(from + (to - from) * e));
+      if (p < 1 && c.classList.contains('done')) requestAnimationFrame(step);
+    })(performance.now());
+  }
+  function stop() { clearTimeout(timer); timer = null; }
+  function loop(c, done) { set(c, done); timer = setTimeout(function () { loop(c, !done); }, done ? 3600 : 2400); }
+  function restart() {
+    stop();
+    hero.querySelectorAll('.hm-card').forEach(function (c) { set(c, false); });
+    var c = card(); if (!c) return;
+    if (reduced) { set(c, true); return; }
+    if (visible && !document.hidden) loop(c, false);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !document.hidden) { if (!timer) restart(); } else stop(); }, { threshold: 0.2 }).observe(hero.querySelector('.hm-stage'));
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (visible) restart(); });
+  setSide('brand');
+})();
+</script>
+<script>
+/* Brands-paid counter (10/22/2026): the real total paid to brands through ShelfSpace, from the platform
+   (GET https://ourshelf.space/api/public/brands-paid, CDN-cached 5 min). Counts up when it scrolls into view,
+   then re-checks every minute while visible and ticks up as money goes out. The baked number in the HTML is the
+   fallback when the endpoint can't be reached. */
+document.querySelectorAll('[data-paid-count]').forEach(function (el) {
+  var shown = +el.getAttribute('data-paid-count');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var visible = false, timer = null;
+  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+  function animate(from, to, ms) {
+    if (reduced || to <= from) { shown = to; el.textContent = fmt(to); return; }
+    var t0 = null;
+    (function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / ms, 1), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step); else shown = to;
+    })(performance.now());
+  }
+  function load() {
+    return fetch('https://ourshelf.space/api/public/brands-paid', { mode: 'cors' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && typeof j.total_cents === 'number' ? Math.floor(j.total_cents / 100) : null; })
+      .catch(function () { return null; });
+  }
+  var first = load();
+  if (!('IntersectionObserver' in window)) { first.then(function (v) { if (v) animate(shown, v, 0); }); return; }
+  new IntersectionObserver(function (es) {
+    visible = es[0].isIntersecting;
+    if (visible && first) {
+      var p = first; first = null;
+      p.then(function (v) { animate(reduced ? shown : Math.round(shown * 0.8), v || shown, 1800); });
+    }
+    if (visible && !timer) timer = setInterval(function () { load().then(function (v) { if (v && v > shown) animate(shown, v, 1200); }); }, 60000);
+    if (!visible && timer) { clearInterval(timer); timer = null; }
+  }, { threshold: 0.4 }).observe(el);
+});
+</script>
+<script src="/nav.js" defer></script>
+</body>
+</html>
