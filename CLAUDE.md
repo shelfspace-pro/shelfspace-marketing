@@ -10,6 +10,10 @@ ShelfSpace marketing site — static HTML/CSS deployed on Vercel at shelfspace.p
 
 - **Always push to production**: After completing work, commit and push directly to `main`. Do not wait for confirmation.
 
+## Studio positioning (12/02/2026, Chris — overrides the cannabis-first framing below for the homepage, nav, footer, About, /custom-software, /pricing top, llms.txt)
+
+shelfspace.pro is the COMPANY front door: a software studio that builds and runs the software and automation behind a business's operations, all industries. Homepage H1 "We build the software that runs your operations." Cannabis AR/AP is the FLAGSHIP case study, not the identity: the old homepage lives whole at `/cannabis` (its own title, the old meta description, testimonials, video strip, cannabis FAQ). Every cannabis page keeps its URL, `<title>` and H1 (SEO), and the cannabis rules below still govern those pages. Lead with proof, not the word "AI". No fixed offer anywhere: no "90 days", sprint price, "half the cost", "automate people out". Pricing "fits the work" (fixed project / monthly fee / retainer, always in writing). Clients "get a license"; resale to peers stays internal. No "built by cannabis operators" in the homepage hero or footer. chrismitchem.com is Chris's personal page and points here.
+
 ## Positioning & Voice (the current law — 2026-09-04 overhaul)
 
 **OFFER WORDING 11/02/2026 (Chris; overrides any older offer wording in this file):** public line = "Try it free for 30 days. We guarantee to reduce your outstanding AR by 25%, or it's free." Headline form: "We guarantee to reduce your outstanding AR by 25%. Or it's free." Never "25% off your past-dues". The how-it-works terms sentence (25% of the starting past-due total paid within 90 days, or the first year is free) stays on /pricing, /accounts-receivable and /quote.
@@ -47,6 +51,10 @@ Homepage story order (10/22/2026): toggle hero ("I run a brand" default / "I run
 - fi ligature fix: `font-variant-ligatures: none` when "Shelf" and "iQ" span split
 
 ## Nav (all pages)
+
+**CURRENT (12/02/2026, overrides everything below in this section):** What we build ▾ (toggle `/custom-software`; menu `.nav-dd-build`: Custom software, Integrations, Expenses, Payments, Connect your AI, Security) | Industries ▾ (toggle `/cannabis`; menu `.nav-dd-ind`: Cannabis, then "For cannabis brands" and "For dispensaries" headers with every cannabis product page) | Work (`/#work`) | About | Pricing | text-Chris | **CTA**. Footer columns: What we build · Cannabis · Resources · Company; footer-brand line "Software and automation that runs your operations." Rebuilt sitewide with a one-off sweep (nav `<ul>` + footer) incl. `scripts/build-tutorials.mjs` and `scripts/seo/index-release/template.html`. The video strip now lives on `cannabis.html` (`scripts/video-strip.mjs`, `check:video-strip`).
+
+(History below.)
 
 For brands ▾ | For dispensaries ▾ | Features ▾ | About | Pricing | Login | **CTA**
 
