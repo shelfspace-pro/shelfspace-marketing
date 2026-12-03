@@ -1,6 +1,7 @@
 // Content for the solution pages (keyword research 12/03/2026, DataForSEO, US).
 // Each page targets one keyword cluster; `kw` records the research so a later
-// edit doesn't drift off the term the page exists for. Built by
+// edit doesn't drift off the term the page exists for. `kw` is never written into a page:
+// keyword research stays out of public HTML. Built by
 // scripts/build-solutions.mjs. Edit HERE, then run `node scripts/build-solutions.mjs`.
 // Copy law (repo CLAUDE.md): no ShelfSpace price, no fixed offer, no "90 days",
 // never "replace your people". Figures only from the homepage proof set.
@@ -15,6 +16,7 @@ export const PAGES = [
     serviceType: "AI automation services",
     badge: "For owners and operators",
     label: "ShelfSpace · AI automation agency",
+    trust: "Built and run in production · We run what we build",
     h1: "The AI automation agency that <em>runs what it builds.</em>",
     lede: "We find the work your team repeats every week, automate it with AI on a platform that already runs in production, and keep it running after launch.",
     scenes: [
@@ -111,7 +113,7 @@ export const PAGES = [
     },
     proof: {
       h2: "We consult from what we've <em>already shipped.</em>",
-      p: "ShelfSpace runs AI in production every day: assistants that read bills, answer vendor email and follow up on what's owed for cannabis companies.",
+      p: "We run AI in production every day: assistants that read bills, answer vendor email and follow up on what's owed for cannabis companies.",
       why: "When we say an approach works, it's because we run it.",
       rows: ["1,700+ supplier bills read, filed and paid", "97% of checks reconciled automatically", "6,325 records synced to the books, none retyped"],
       result: ["AI in production", "Not a slide deck"],
@@ -147,7 +149,7 @@ export const PAGES = [
     lede: "We map how the work moves through your company today, automate the steps that repeat, and keep a person in the loop wherever judgment matters.",
     scenes: [
       { tab: "Map", title: "Bill approval, today", pills: ["Mapping", "Mapped", "Agreed"], rows: [["Bill arrives by email", "Saved to a folder", "Manual", "Auto"], ["Keyed into the books", "Retyped line by line", "Manual", "Auto"], ["Approved by the owner", "Forwarded email", "Manual", "Keep"]], result: ["Five steps become one", "Owner still approves", "Agreed"] },
-      { tab: "Automate", title: "Bill approval, rebuilt", pills: ["Building", "Testing", "Ready"], rows: [["Inbox watched", "Bills pulled automatically", "Auto", "Ready"], ["Read and coded", "Checked against the order", "AI", "Ready"], ["Approve in one click", "From phone or email", "Person", "Ready"]], result: ["Paid and posted to the books", "Every step logged", "Ready"] },
+      { tab: "Automate", title: "Bill approval, rebuilt", pills: ["Building", "Testing", "Ready"], rows: [["One bills address", "Forwarded bills read on arrival", "Auto", "Ready"], ["Read and coded", "Checked against the order", "AI", "Ready"], ["Approve in one click", "From phone or email", "Person", "Ready"]], result: ["Paid and posted to the books", "Every step logged", "Ready"] },
       { tab: "Run", title: "This week", pills: ["Running", "Approved", "Paid"], feed: ["Bill read and matched to its order", "Approved by the owner from a phone", "Paid and recorded in QuickBooks"], bar: ["One click, not five steps", "Done"] },
     ],
     pains: {
@@ -175,7 +177,7 @@ export const PAGES = [
     },
     proof: {
       h2: "The same automation <em>runs our flagship.</em>",
-      p: "For cannabis stores and brands, ShelfSpace automates procure-to-pay and order-to-cash end to end, from the bill or invoice to the payment and the books.",
+      p: "For cannabis stores and brands, we automate procure-to-pay and order-to-cash end to end, from the bill or invoice to the payment and the books.",
       why: "We don't sell process automation we haven't run on real money.",
       rows: ["1,700+ supplier bills read, filed and paid", "97% of checks reconciled automatically", "$338,950 in duplicate bills caught before they were paid"],
       result: ["Automated end to end", "Live every day"],
@@ -202,7 +204,7 @@ export const PAGES = [
     slug: "fractional-cto",
     kw: "fractional cto 1,600 KD11 · fractional cto services 320 KD0 · hire fractional cto 40 · fractional cto for startups 50",
     title: "Fractional CTO Services for Growing Businesses | ShelfSpace",
-    desc: "Fractional CTO services from an operator who builds: technology decisions, vendor and software choices, and a team that ships the work.",
+    desc: "Fractional CTO services from an operator who builds: technology decisions, vendor and software choices, and a platform that ships the work.",
     crumb: "Fractional CTO",
     serviceType: "Fractional CTO services",
     badge: "For owners and CEOs",
@@ -227,7 +229,7 @@ export const PAGES = [
     build: {
       eyebrow: "What a fractional CTO covers",
       h2: "Leadership, decisions <em>and the build.</em>",
-      p: "Part-time leadership backed by a platform and a team that ship.",
+      p: "Part-time leadership backed by a platform that already runs in production.",
       cards: [
         ["search", "Technology review", "What you run, what it costs, what's missing and what to drop, in one page."],
         ["doc", "A roadmap you can follow", "The next quarter's decisions in order, with what each one costs and returns."],
@@ -243,18 +245,19 @@ export const PAGES = [
       why: "You get someone who has paid for the wrong software, and then built the right one.",
       rows: ["A decade at Stryker, a Fortune 500 company", "Founded and ran his own companies", "Built the ShelfSpace platform now in production"],
       result: ["Leadership that ships", "Not just advice"],
+      card: ["Chris Mitchem", "Founder, ShelfSpace", "Bio"],
     },
     how: [
       ["An intro call", "We talk through your business, your systems and the decisions on your plate."],
       ["The technology review", "Chris reviews your stack, spend and gaps, and writes a one-page plan."],
       ["A regular cadence", "A standing review with you and your team to make decisions and track the work."],
-      ["Builds when needed", "When the plan calls for software, ShelfSpace builds it and runs it."],
+      ["Builds when needed", "When the plan calls for software, we build it on our platform and run it."],
     ],
     related: ["ai-consulting", "custom-software", "ai-automation-agency", "data-integration"],
     faq: [
       ["What is a fractional CTO?", "A senior technology leader who works with your company part time, owning technology decisions, vendors and the roadmap without the cost of a full-time executive."],
       ["Who would be our fractional CTO?", "Chris Mitchem, the founder of ShelfSpace. Read his background on the <a href=\"/about\">about page</a> or at chrismitchem.com."],
-      ["How is this different from a typical fractional CTO?", "Most advise and leave you to find a team. Behind Chris is a platform and a team that build and run software, so decisions turn into working systems."],
+      ["How is this different from a typical fractional CTO?", "Most advise and leave you to find a team. Behind Chris is the platform he built and runs, so decisions turn into working systems."],
       ["Do you work with non-technical owners?", "That's most of our clients. We explain every decision in plain English and put it in writing."],
       ["Do we have to use your platform?", "No. Sometimes the right call is an off-the-shelf tool or connecting what you have. We build only when building is the better answer."],
       ["How is it priced?", "Pricing fits the work, usually a monthly retainer for the CTO role, with any builds priced as a project or a monthly fee, always agreed in writing."],
@@ -295,7 +298,7 @@ export const PAGES = [
       cards: [
         ["chat", "Email agents", "Read and answer vendor and customer email from your live data, and route the rest to the right person."],
         ["doc", "Document agents", "Read bills, invoices, statements and receipts, and file what they find. See <a href=\"/accounts-payable-automation\">AP automation</a>."],
-        ["pulse", "Collections agents", "Follow up on what's owed by email, text or phone, and log every promise to pay. See <a href=\"/accounts-receivable-automation\">AR automation</a>."],
+        ["pulse", "Collections agents", "Follow up on what's owed by email or phone, and log every promise to pay. See <a href=\"/accounts-receivable-automation\">AR automation</a>."],
         ["phone", "Voice agents", "Outbound calls that follow a script you approve and record what was said."],
         ["search", "Ask-your-data agents", "Your team asks questions in plain English and gets answers from your own systems. See <a href=\"/connect-your-ai\">connect your AI</a>."],
         ["link", "Back-office agents", "Agents that move data between systems and prepare work for a person to approve. See <a href=\"/business-process-automation\">process automation</a>."],
@@ -303,7 +306,7 @@ export const PAGES = [
     },
     proof: {
       h2: "Our agents already <em>work in production.</em>",
-      p: "ShelfSpace runs AI agents every day for cannabis companies: an email assistant that answers vendor questions, an agent that reads and files bills, and calls that follow up on overdue invoices.",
+      p: "We run AI agents every day for cannabis companies: an email assistant that answers vendor questions, an agent that reads and files bills, and calls that follow up on overdue invoices.",
       why: "We know where agents fail, because we've fixed it on live mail and real money.",
       rows: ["1,700+ supplier bills read, filed and paid", "$338,950 in duplicate bills caught before they were paid", "Vendor email answered from live data"],
       result: ["Agents in production", "Checked before they act"],
@@ -359,7 +362,7 @@ export const PAGES = [
       cards: [
         ["mail", "Bill capture", "Forward bills to one address or snap a photo. AI reads vendor, amounts, due date and line items."],
         ["shield", "Duplicate and error checks", "Each bill is checked against past bills and the order before anyone approves it."],
-        ["check", "One-click approvals", "Approvers get the bill, the backup and one button, from a phone or the inbox."],
+        ["check", "One-click approvals", "Approvers see the bill, the backup and one button, from a phone or a computer."],
         ["coins", "Payments from your account", "E-checks, mailed checks and bank transfers, scheduled for the due date. See <a href=\"/payments\">payments</a>."],
         ["link", "Synced to your books", "Bills and payments posted to QuickBooks or Xero, coded to the right accounts. See <a href=\"/quickbooks-integration\">QuickBooks integration</a>."],
         ["chat", "Vendor questions answered", "An assistant answers \"when will I be paid?\" from live data, so your team doesn't have to."],
@@ -367,7 +370,7 @@ export const PAGES = [
     },
     proof: {
       h2: "AP automation that <em>already pays real vendors.</em>",
-      p: "ShelfSpace runs accounts payable for cannabis stores every day, where every bill is also checked against state tracking records before it's paid.",
+      p: "We run accounts payable for cannabis stores every day, where every bill is also checked against state tracking records before it's paid.",
       why: "The same engine runs for any business that pays suppliers.",
       rows: ["1,700+ supplier bills read, filed and paid", "$338,950 in duplicate bills caught before they were paid", "97% of checks reconciled automatically"],
       result: ["Live in production", "Real vendors, real money"],
@@ -421,9 +424,9 @@ export const PAGES = [
       h2: "The whole receivables cycle, <em>on schedule.</em>",
       p: "From invoice to payment to the books.",
       cards: [
-        ["mail", "Invoices and statements", "Sent on time from your own Outlook or Gmail, on your letterhead, with a pay link."],
+        ["mail", "Invoices and statements", "Sent on time from your own company mailbox, on your letterhead, with a pay link."],
         ["clock", "Reminder schedules", "Polite to firm, on the days you choose, and stopped the moment a customer pays."],
-        ["coins", "Pay links and plans", "Customers pay by bank transfer or e-check from a link, or split a balance into a payment plan."],
+        ["coins", "Pay links and plans", "Customers pay online from a link, or split a balance into a payment plan."],
         ["phone", "Calls and promises", "Follow-up calls on overdue accounts, with every promise to pay logged and tracked."],
         ["link", "Synced to your books", "Invoices imported and payments posted both ways with QuickBooks or Xero. See <a href=\"/xero-integration\">Xero integration</a>."],
         ["bars", "Aging you can act on", "Who owes what and how late, by customer and by sales rep, with the next step for each."],
@@ -432,7 +435,7 @@ export const PAGES = [
     proof: {
       h2: "Built for one of the <em>hardest industries to collect in.</em>",
       p: "ShelfSpace's collections platform runs for cannabis brands, where customers can't use most payment networks and paying late is common. If it works there, it works for you.",
-      why: "Read how one brand collected its past-due balance in 30 days in the <a href=\"/blog/case-study-brand-past-due-collected-30-days\">case study</a>.",
+      why: "Read how one brand collected $417,560 of past-due invoices in its first 30 days in the <a href=\"/blog/case-study-brand-past-due-collected-30-days\">case study</a>.",
       rows: ["Reminders sent in the brand's own name", "Payment plans and promises to pay tracked", "Every payment synced to the books"],
       result: ["Live in production", "Real invoices, real payments"],
     },
@@ -446,7 +449,7 @@ export const PAGES = [
     faq: [
       ["What is accounts receivable automation?", "Software that sends invoices, follows up on unpaid ones, takes payments and records them in your books, so your team handles only the accounts that need a person."],
       ["Will reminders annoy our customers?", "You set the schedule and the tone, and reminders stop the moment a customer pays or promises a date. Most customers appreciate a clear reminder with a link to pay."],
-      ["Do emails come from us or from you?", "From you. Invoices and reminders go out from your own Outlook or Gmail mailbox, in your company's name."],
+      ["Do emails come from us or from you?", "From you. Invoices and reminders go out from your own company mailbox, in your company's name."],
       ["Can customers set up payment plans?", "Yes. A customer can split a balance into scheduled payments that you approve, and reminders follow the plan."],
       ["Does it work with QuickBooks and Xero?", "Yes. Open invoices import from QuickBooks Online or Xero, and payments are posted back so both systems agree."],
       ["How is it priced?", "Pricing fits the work: a monthly fee for what we run, a fixed price for setup work, or a retainer, always agreed in writing before we start."],
@@ -487,8 +490,8 @@ export const PAGES = [
       cards: [
         ["camera", "Receipts by phone or email", "Snap a photo or forward the email. AI reads the merchant, date, amount and category."],
         ["map", "Mileage at the IRS rate", "Trips logged with miles, paid at the dated IRS rate."],
-        ["check", "Approvals your way", "One step or two, by manager, company or amount, from a phone or the inbox."],
-        ["building", "Multiple companies", "Each expense posts to the right entity's books, with intercompany posting when one company pays for another."],
+        ["check", "Approvals your way", "One approver per report, signing off from a phone or a computer."],
+        ["building", "Multiple companies", "Each expense posts to the right company's books, and a report that spans two companies is split between them."],
         ["link", "Xero and QuickBooks", "Bills posted with the receipts attached. See <a href=\"/xero-integration\">Xero integration</a>."],
         ["coins", "Paid back fast", "Reimbursed by bank transfer, check or through payroll."],
       ],
@@ -509,7 +512,7 @@ export const PAGES = [
     related: ["accounts-payable-automation", "xero-integration", "quickbooks-integration", "custom-software"],
     faq: [
       ["What is expense management software?", "Software that collects employee receipts, routes expenses for approval, records them in your books and reimburses employees, replacing spreadsheets and paper reports."],
-      ["Does it handle multiple companies?", "Yes. Each expense posts to the right company's books, and one company can pay on behalf of another with the intercompany entries recorded."],
+      ["Does it handle multiple companies?", "Yes. Each expense posts to the right company's books, and a report that spans two companies is split so each one's books stay clean."],
       ["How do employees submit receipts?", "From a phone camera or by forwarding the receipt email. AI reads the details so employees don't type them."],
       ["Does it work with Xero and QuickBooks?", "Yes. Approved expenses post as bills with the receipts attached, and reimbursements post as payments."],
       ["How are employees paid back?", "By bank transfer, check or through your payroll, depending on how your company prefers to reimburse."],
@@ -559,7 +562,7 @@ export const PAGES = [
     },
     proof: {
       h2: "QuickBooks sync <em>running across many company files.</em>",
-      p: "ShelfSpace keeps QuickBooks current for cannabis stores and brands every day, posting bills, invoices and payments without anyone retyping them.",
+      p: "We keep QuickBooks current for cannabis stores and brands every day, posting bills, invoices and payments without anyone retyping them.",
       why: "Read how one client's QuickBooks went from three days behind to real time in the <a href=\"/blog/case-study-quickbooks-sync\">case study</a>.",
       rows: ["6,325 records synced to the books, none retyped", "15 QuickBooks company files kept in sync", "97% of checks reconciled automatically"],
       result: ["Live in production", "Books current daily"],
@@ -572,7 +575,7 @@ export const PAGES = [
     ],
     related: ["xero-integration", "data-integration", "accounts-payable-automation", "accounts-receivable-automation"],
     faq: [
-      ["What can a custom QuickBooks integration sync?", "Customers, vendors, invoices, bills, payments, items and journal entries, in one direction or both, between QuickBooks Online and the systems you run."],
+      ["What can a custom QuickBooks integration sync?", "Customers, vendors, invoices, bills, payments and items, in one direction or both, between QuickBooks Online and the systems you run."],
       ["Why not use a marketplace app?", "Use one if it fits. We build when no app connects your systems, when you need several company files, or when the sync has to follow your own rules."],
       ["Does it work with QuickBooks Desktop?", "We build for QuickBooks Online. If you're on Desktop, we can talk through moving to Online as part of the project."],
       ["What happens when a sync fails?", "It's logged and flagged with the reason, so it's fixed before month end, not discovered at it."],
@@ -595,7 +598,7 @@ export const PAGES = [
     lede: "We connect Xero to the systems you run, across one organization or many: invoices, bills, payments and contacts kept in sync, with nothing retyped.",
     scenes: [
       { tab: "Connect", title: "Xero organizations", pills: ["Connecting", "Mapped", "Connected"], rows: [["Company one", "Xero organization", "Books", "OK"], ["Company two", "Xero organization", "Books", "OK"], ["Company three", "Xero organization", "Books", "OK"]], result: ["One connection per company", "Each team sees its own", "Connected"] },
-      { tab: "Sync", title: "What moves", pills: ["Syncing", "Checked", "Synced"], rows: [["Invoices", "Imported for collections", "Pull", "Done"], ["Bills", "Posted with attachments", "Push", "Done"], ["Payments", "Written back when sent", "Push", "Done"]], result: ["Intercompany posted correctly", "Errors flagged, never hidden", "Synced"] },
+      { tab: "Sync", title: "What moves", pills: ["Syncing", "Checked", "Synced"], rows: [["Invoices", "Imported for collections", "Pull", "Done"], ["Bills", "Posted with attachments", "Push", "Done"], ["Payments", "Written back when sent", "Push", "Done"]], result: ["Each company to its own books", "Errors flagged, never hidden", "Synced"] },
       { tab: "Monitor", title: "Today", pills: ["Running", "Checked", "Current"], feed: ["Invoices refreshed from every organization", "Expense bills posted with receipts", "Payments written back to Xero"], bar: ["Every company's books current", "Current"] },
     ],
     pains: {
@@ -616,7 +619,7 @@ export const PAGES = [
         ["doc", "Invoices and collections", "Open invoices imported from Xero and chased with reminders and pay links. See <a href=\"/accounts-receivable-automation\">AR automation</a>."],
         ["coins", "Bills and payments", "Bills posted with attachments, paid from your bank account, and payments written back."],
         ["receipt", "Expenses", "Approved expenses posted as bills with receipts. See <a href=\"/expense-management-software\">expense management</a>."],
-        ["building", "Many organizations", "One screen across every Xero organization, with intercompany entries when one company pays for another."],
+        ["building", "Many organizations", "One screen across every Xero organization, with each posting going to the right company."],
         ["link", "Your other systems", "CRM, e-commerce, payments or a custom system, scoped as part of the project. See <a href=\"/data-integration\">data integration</a>."],
         ["shield", "Respects closed periods", "Nothing posts into a locked period; it's flagged for your accountant instead."],
       ],
@@ -678,7 +681,7 @@ export const PAGES = [
       p: "Built on each system's API, with checks on every handoff.",
       cards: [
         ["link", "Accounting systems", "QuickBooks Online and Xero, in both directions. See <a href=\"/quickbooks-integration\">QuickBooks</a> and <a href=\"/xero-integration\">Xero</a> integration."],
-        ["mail", "Email and documents", "Outlook and Gmail: bills and requests read from the inbox, and mail sent from your own mailbox."],
+        ["mail", "Email and documents", "Bills and requests forwarded to one address are read on arrival, and mail goes out from your own Outlook mailbox."],
         ["doc", "Sales, POS and inventory", "Orders, customers and products from the systems you sell through."],
         ["bars", "Reporting pipelines", "Data pulled from every system and delivered as the report your team reads. See <a href=\"/client-reporting\">automated reporting</a>."],
         ["shield", "State and compliance systems", "Including Metrc, the cannabis tracking system, read on a schedule."],
@@ -687,7 +690,7 @@ export const PAGES = [
     },
     proof: {
       h2: "Integrations that <em>carry real money.</em>",
-      p: "ShelfSpace connects accounting, email, sales and state tracking systems for cannabis companies every day, and those connections decide what gets paid.",
+      p: "We connect accounting, email, sales and state tracking systems for cannabis companies every day, and those connections decide what gets paid.",
       why: "See every system we connect on the <a href=\"/integrations\">integrations</a> page.",
       rows: ["6,325 records synced to the books, none retyped", "15 QuickBooks company files kept in sync", "97% of checks reconciled automatically"],
       result: ["Live in production", "Checked on every handoff"],
@@ -719,6 +722,7 @@ export const PAGES = [
     serviceType: "Automated client reporting",
     badge: "For agencies and media companies",
     label: "ShelfSpace · Client reporting",
+    trust: "Built on a platform in production · We maintain every connector",
     h1: "Automated client reporting, <em>built for your agency.</em>",
     lede: "We pull the data from every platform your clients run on, combine it into white-label reports in your format, and send them on schedule, without anyone building them by hand.",
     scenes: [
@@ -750,11 +754,12 @@ export const PAGES = [
       ],
     },
     proof: {
-      h2: "Being built now <em>for a media company.</em>",
-      p: "We're building a reporting platform for a media company replacing an off-the-shelf reporting tool, with its own connectors, per-client logins and white-label reports.",
+      h2: "In build now, <em>on the same platform.</em>",
+      p: "We're building a client reporting platform with its own connectors, per-client logins and white-label reports, on the platform that already runs our integrations.",
       why: "It runs on the same platform behind our <a href=\"/data-integration\">data integrations</a>.",
       rows: ["Connectors for every ad source", "Per-client logins and reports", "White-label, scheduled delivery"],
       result: ["In build now", "Same production platform"],
+      card: ["Client reporting", "In build", "Building"],
     },
     how: [
       ["Show us your reports", "The ones you send today, the sources behind them, and what clients actually read."],
@@ -767,7 +772,7 @@ export const PAGES = [
       ["What is automated client reporting?", "Reports that build themselves: data pulled from each platform, combined into your format and sent to clients on schedule, instead of exported and pasted by hand."],
       ["Can reports carry our agency's branding?", "Yes. Reports and client logins are white-labeled with your logo, colors and layout."],
       ["Can you connect sources other tools don't?", "Yes. We build connectors for the platforms you use, including niche ad networks and your clients' own data."],
-      ["Is this an alternative to AgencyAnalytics or TapClicks?", "It can be. Instead of fitting your reports to a tool, we build reporting around your sources and format, and maintain it."],
+      ["Is this an alternative to AgencyAnalytics?", "It can be. Instead of fitting your reports to a tool, we build reporting around your sources and format, and maintain it."],
       ["Who maintains the connectors?", "We do. When a platform changes its data, we update the connector, usually before anyone notices."],
       ["How is it priced?", "Pricing fits the work: a fixed price to build it and a monthly fee to run it, always agreed in writing, not a per-client tool fee."],
     ],
