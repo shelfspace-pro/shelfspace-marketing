@@ -22,4 +22,4 @@ if (count(rel, CSS_BLOCK) !== 1) bad.push('scripts/seo/index-release/template.ht
 for (const f of checkBehavior(CSS_HEAL)) bad.push('scripts/css-heal-snippet.mjs behavior: ' + f);
 if (checked < 300) { console.error(`FAIL check:css-heal: only ${checked} pages link styles.css (expected 300+); the page scan is broken`); process.exit(1); }
 if (bad.length) { console.error(`FAIL check:css-heal: ${bad.length} without the canonical stylesheet self-heal (scripts/css-heal-snippet.mjs):\n  ` + bad.join('\n  ')); process.exit(1); }
-console.log(`PASS check:css-heal: ${checked} pages + 2 templates + behavior (8 cases)`);
+console.log(`PASS check:css-heal: ${checked} pages + 2 templates + behavior (12 cases)`);

@@ -75,5 +75,19 @@ export function checkBehavior(CSS_HEAL) {
   { const E = env(); E.add(ORIGIN + '/styles.css', 'ok'); run(E, code); const later = E.add(ORIGIN + '/seo-assets.css', 'empty');
     for (const k of E.head.kids) Object.defineProperty(k, 'nextSibling', { configurable: true, get() { const i = E.head.kids.indexOf(k); return E.head.kids[i + 1] || null; } });
     E.winH.load?.(); expect(later._r && retries(E).length === 1, 'H: window load must heal a later sheet that failed without an error event'); }
+  // I: both retries fail (a challenged sheet: Vercel's 429 checkpoint page) -> ONE page reload, so the
+  // checkpoint can run as a full page; never a second reload within 5 minutes; no sessionStorage = no reload
+  const exhaust = (E, code) => { E.add(ORIGIN + '/styles.css', 'throws'); run(E, code);
+    for (let i = 0; i < 2; i++) { const r = retries(E)[0]; r && r.onerror && r.onerror.call(r); E.timers.shift()?.(); }
+    E.winH.load?.(); E.winH.pageshow?.(); E.timers.shift()?.(); };
+  const store = () => { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); } }; };
+  { const E = env(); let reloads = 0; E.ctx.location.reload = () => { reloads++; }; E.ctx.sessionStorage = store(); exhaust(E, code);
+    expect(reloads === 1, `I: a sheet whose 2 retries both fail must reload the page exactly once (got ${reloads})`);
+    const E2 = env(); E2.ctx.location.reload = () => { reloads++; }; E2.ctx.sessionStorage = E.ctx.sessionStorage; exhaust(E2, code);
+    expect(reloads === 1, 'I: a second failure within 5 minutes must NOT reload again (no reload loop)'); }
+  { const E = env(); let reloads = 0; E.ctx.location.reload = () => { reloads++; }; exhaust(E, code); expect(reloads === 0, 'I: with no sessionStorage the page must never reload (loop guard unavailable)'); }
+  { const E = env(); let reloads = 0; E.ctx.location.reload = () => { reloads++; }; E.ctx.sessionStorage = store(); E.add(ORIGIN + '/styles.css', 'throws'); run(E, code);
+    const r = retries(E)[0]; if (r) { r._state = 'ok'; r.onload && r.onload.call(r); } E.winH.load?.(); E.timers.shift()?.();
+    expect(reloads === 0, 'I: a retry that succeeds must not reload'); }
   return fails;
 }
