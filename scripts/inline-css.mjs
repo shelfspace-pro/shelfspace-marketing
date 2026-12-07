@@ -22,8 +22,37 @@ export const SHEETS = [
   { file: 'seo-assets.css', link: '<link rel="stylesheet" href="/seo-assets.css">', open: '<style data-inlined="/seo-assets.css">' },
   { file: 'hero-motion.css', link: '<link rel="stylesheet" href="/hero-motion.css">', open: '<style data-inlined="/hero-motion.css">' },
 ];
-// Any same-origin stylesheet link left after the transform is a page the inliner missed.
-export const LEFTOVER = /<link\b[^>]*rel=["']?stylesheet["']?[^>]*href=["']?\/(?!\/)[^>]*>|<link\b[^>]*href=["']?\/(?!\/)[^"' >]*\.css[^>]*>/i;
+// Any same-origin stylesheet left after the transform is a page the inliner missed: a <link> whose rel
+// includes "stylesheet" and whose href is same-origin (root-relative /x.css, page-relative x.css or
+// ../x.css, or absolute on shelfspace.pro / www.shelfspace.pro), or an @import of a same-origin URL.
+// HTML comments are ignored. A preload (rel="preload" as="style") is not a stylesheet and is ignored.
+const SITE_HOSTS = new Set(['shelfspace.pro', 'www.shelfspace.pro']);
+export function isSameOrigin(href) {
+  const h = href.trim();
+  if (!h || /^(data|blob|javascript|mailto|tel):/i.test(h)) return false;
+  const abs = h.match(/^(?:[a-z][a-z0-9+.-]*:)?\/\/([^/?#:]+)/i);
+  if (abs) return SITE_HOSTS.has(abs[1].toLowerCase());
+  return !/^[a-z][a-z0-9+.-]*:/i.test(h); // relative
+}
+function attrs(tag) {
+  const out = {};
+  const re = /([^\s"'<>\/=]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g;
+  for (const m of tag.slice(5).matchAll(re)) { const k = m[1].toLowerCase(); if (!(k in out)) out[k] = m[2] ?? m[3] ?? m[4] ?? ''; }
+  return out;
+}
+export function leftoverSheets(html) {
+  const body = html.replace(/<!--[\s\S]*?-->/g, '');
+  const found = [];
+  for (const m of body.matchAll(/<link\b[^>]*>/gi)) {
+    const a = attrs(m[0]);
+    const rel = (a.rel || '').toLowerCase().split(/\s+/);
+    if (rel.includes('stylesheet') && isSameOrigin(a.href || '')) found.push(m[0]);
+  }
+  for (const m of body.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+    for (const im of m[1].replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/@import\s*(?:url\(\s*)?["']?([^"')\s;]+)/gi)) if (isSameOrigin(im[1])) found.push('@import ' + im[1]);
+  }
+  return found;
+}
 const SKIP = new Set(['node_modules', '.git', 'scripts', '_pdf-source', 'marketing', '.claude', '.github', 'og-templates', '.vercel']);
 
 export function loadSheets(root) {
@@ -44,7 +73,7 @@ export function inlinePage(html, css) {
     out = out.split(s.link).join(s.open + css[s.file] + '</style>');
     inlined++;
   }
-  return { html: out, inlined, leftover: LEFTOVER.test(out) };
+  return { html: out, inlined, leftover: leftoverSheets(out).length > 0 };
 }
 
 export function walkPages(root, dir = root, acc = []) {
@@ -59,27 +88,33 @@ export function walkPages(root, dir = root, acc = []) {
   return acc;
 }
 
-// Pages that are allowed to carry no stylesheet at all (verification stubs, embeds with their own CSS).
-export function needsStyles(html) {
-  return /<link\b[^>]*\.css/i.test(html);
-}
-
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = process.cwd();
   const write = process.argv.includes('--write');
+  // --write rewrites every page in place and deletes this script: only ever in Vercel's cloud build copy.
+  if (write && !(process.env.VERCEL === '1' && process.env.CI)) {
+    console.error('inline-css: --write runs only in Vercel\'s cloud build (VERCEL=1 and CI set; a local `vercel build` sets VERCEL but not CI). It would rewrite the tracked pages here. Dry run: drop --write.');
+    process.exit(1);
+  }
   const css = loadSheets(root);
   const pages = walkPages(root);
-  let withStyles = 0; const missed = [];
+  const missed = [];
   for (const f of pages) {
     const src = readFileSync(join(root, f), 'utf8');
-    if (!needsStyles(src)) continue;
     const r = inlinePage(src, css);
     if (r.leftover) missed.push(f);
-    if (r.html.includes(css['styles.css'])) withStyles++;
     if (write && r.inlined) writeFileSync(join(root, f), r.html);
   }
-  if (missed.length) { console.error(`inline-css FAIL: ${missed.length} page(s) still link a same-origin stylesheet:\n  ${missed.join('\n  ')}`); process.exit(1); }
-  if (withStyles < 300) { console.error(`inline-css FAIL: only ${withStyles} pages got /styles.css inlined (expected 300+)`); process.exit(1); }
-  console.log(`inline-css: ${withStyles} pages carry /styles.css inline${write ? ' (written)' : ' (dry run, nothing written)'}`);
+  if (missed.length) { console.error(`inline-css FAIL: ${missed.length} page(s) still load a same-origin stylesheet:\n  ${missed.join('\n  ')}`); process.exit(1); }
+  // Count what the deploy will actually serve: re-read from disk after --write, never the in-memory result.
+  let withStyles = 0;
+  for (const f of pages) {
+    const t = write ? readFileSync(join(root, f), 'utf8') : inlinePage(readFileSync(join(root, f), 'utf8'), css).html;
+    if (t.includes(SHEETS[0].open + css['styles.css'] + '</style>')) withStyles++;
+    if (write && leftoverSheets(t).length) missed.push(f);
+  }
+  if (missed.length) { console.error(`inline-css FAIL: after writing, ${missed.length} page(s) still load a same-origin stylesheet`); process.exit(1); }
+  if (withStyles < 300) { console.error(`inline-css FAIL: only ${withStyles} pages carry /styles.css inline${write ? ' on disk' : ''} (expected 300+)`); process.exit(1); }
+  console.log(`inline-css: ${withStyles} pages carry /styles.css inline${write ? ' (written, re-read from disk)' : ' (dry run, nothing written)'}`);
   if (write) rmSync(fileURLToPath(import.meta.url));
 }

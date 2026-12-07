@@ -86,6 +86,20 @@ export function checkBehavior(CSS_HEAL) {
     const E2 = env(); E2.ctx.location.reload = () => { reloads++; }; E2.ctx.sessionStorage = E.ctx.sessionStorage; exhaust(E2, code);
     expect(reloads === 1, 'I: a second failure within 5 minutes must NOT reload again (no reload loop)'); }
   { const E = env(); let reloads = 0; E.ctx.location.reload = () => { reloads++; }; exhaust(E, code); expect(reloads === 0, 'I: with no sessionStorage the page must never reload (loop guard unavailable)'); }
+  // I2: no reload while a retry is still left: the FIRST failed retry schedules retry 2, it never reloads
+  { const E = env(); let reloads = 0; E.ctx.location.reload = () => { reloads++; }; E.ctx.sessionStorage = store();
+    E.add(ORIGIN + '/styles.css', 'throws'); run(E, code);
+    const r1 = retries(E)[0]; r1 && r1.onerror && r1.onerror.call(r1); E.timers.shift()?.(); E.winH.load?.(); E.winH.pageshow?.();
+    expect(reloads === 0 && retries(E).length === 1 && retries(E)[0] !== r1, 'I2: after only the first failed retry the page must try again, not reload'); }
+  // I3: the guard window is 5 minutes, on a fake clock: a second failure at +4 min must NOT reload, at +6 min it must
+  { let now = 1_800_000_000_000; const FakeDate = { now: () => now };
+    const shared = store(); let reloads = 0;
+    const at = (t) => { now = t; const E = env(); E.ctx.Date = FakeDate; E.ctx.location.reload = () => { reloads++; }; E.ctx.sessionStorage = shared; exhaust(E, code); };
+    const t0 = now; at(t0); const first = reloads;
+    at(t0 + 4 * 60_000); const at4 = reloads;
+    at(t0 + 6 * 60_000); const at6 = reloads;
+    expect(first === 1 && at4 === 1, `I3: a second failure 4 minutes after a reload must not reload again (reloads ${first} -> ${at4})`);
+    expect(at6 === 2, `I3: a failure 6 minutes after the last reload must reload again, so a later challenge still heals (reloads ${at4} -> ${at6})`); }
   { const E = env(); let reloads = 0; E.ctx.location.reload = () => { reloads++; }; E.ctx.sessionStorage = store(); E.add(ORIGIN + '/styles.css', 'throws'); run(E, code);
     const r = retries(E)[0]; if (r) { r._state = 'ok'; r.onload && r.onload.call(r); } E.winH.load?.(); E.timers.shift()?.();
     expect(reloads === 0, 'I: a retry that succeeds must not reload'); }
