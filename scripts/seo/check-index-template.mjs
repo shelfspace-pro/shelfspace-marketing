@@ -28,7 +28,7 @@ const footerCols = (html) => (html.match(/<div class="footer-col">[\s\S]*?<\/div
 export function templateErrors(tpl, { indexHtml, vercelignore }) {
   const errs = [];
   if (!tpl) return ["template missing"];
-  if (!/^scripts\//.test(TEMPLATE_REL) || !/^scripts\/\s*$/m.test(vercelignore || "")) errs.push("unserved: .vercelignore must keep scripts/ off the site");
+  if (!/^scripts\//.test(TEMPLATE_REL) || !/^scripts\/\*?\s*$/m.test(vercelignore || "") || /^!scripts\/seo/m.test(vercelignore || "")) errs.push("unserved: .vercelignore must keep scripts/ off the site");
   const found = new Map();
   for (const m of tpl.matchAll(/\{\{([A-Z0-9_]+)\}\}/g)) found.set(m[1], (found.get(m[1]) || 0) + 1);
   if (!found.size) errs.push("slots: no slots read");
@@ -69,7 +69,7 @@ export function selfTest(real) {
   expectBad("a slot doubled", real.tpl.replace("{{GLANCE}}", "{{GLANCE}}{{GLANCE}}"));
   expectBad("an unknown slot", real.tpl.replace("{{LEDE}}", "{{LEDE}}{{EXTRA}}"));
   expectBad("ROBOTS moved out of head", real.tpl.replace("{{ROBOTS}}", "").replace("<body>", "<body>{{ROBOTS}}"));
-  expectBad("scripts/ served", real.tpl, { ...ctx, vercelignore: real.vercelignore.replace(/^scripts\/\s*$/m, "") });
+  expectBad("scripts/ served", real.tpl, { ...ctx, vercelignore: real.vercelignore.replace(/^scripts\/\*?\s*$/m, "") });
   expectBad("a footer variant", real.tpl.replace('<div class="footer-col">', '<div class="footer-col"><a href="/x">X</a>'));
   expectBad("a price", real.tpl.replace("{{LEDE}}", "{{LEDE}} $499 a month"));
   const okPage = `<html><head></head><body><section id="methodology" class="ix-method" data-claims-method><a href="${CC_BY}">CC</a></section></body></html>`;
