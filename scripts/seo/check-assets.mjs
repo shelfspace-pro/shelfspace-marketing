@@ -40,6 +40,7 @@ const TOOLS = [
   { slug: "280e-tax-calculator", tool: "280e" },
   { slug: "cannabis-loan-calculator", tool: "loan" },
   { slug: "mileage-reimbursement-calculator", tool: "mileage" },
+  { slug: "invoice-due-date-calculator", tool: "due-date" },
 ];
 const robotsNoindex = (html) => /<meta\s+name="robots"\s+content="[^"]*noindex[^"]*"\s*\/?>/i.test(html.replace(/<!--[\s\S]*?-->/g, ""));
 
@@ -136,6 +137,20 @@ else {
   if (/\d{4}-\d{2}-\d{2}/.test(pol)) fail("math: buildPolicy output contains an ISO date");
   const cod = T.buildPolicy({ company: "Acme", termsDays: 0, limitCents: null, requireApplication: true, requireGuaranty: true, codOrders: 1, holdDays: 15, methods: [], reminders: "R.", effective: "10/29/2026" });
   if (/extend terms|credit application|guaranty|days past due/.test(cod)) fail("math: a cash-on-delivery policy still talks about credit terms");
+  // Invoice due date (12/14/2026): net days cross a short February; EOM counts from the month's last day.
+  eq("dueDate(01/31/2026, net 30)", T.fmtMDY(T.dueDate(T.parseMDY("01/31/2026"), 30, false)), "03/02/2026");
+  eq("dueDate(01/15/2026, net 30 EOM)", T.fmtMDY(T.dueDate(T.parseMDY("01/15/2026"), 30, true)), "03/02/2026");
+  eq("dueDate(12/15/2026, net 60 EOM) crosses the year", T.fmtMDY(T.dueDate(T.parseMDY("12/15/2026"), 60, true)), "03/01/2027");
+  eq("dueDate(02/10/2028, net 30) in a leap year", T.fmtMDY(T.dueDate(T.parseMDY("02/10/2028"), 30, false)), "03/11/2028");
+  eq("dueDate(due on receipt)", T.fmtMDY(T.dueDate(T.parseMDY("03/01/2026"), 0, false)), "03/01/2026");
+  eq("dueDate(across the 03/08/2026 DST change)", T.fmtMDY(T.dueDate(T.parseMDY("03/01/2026"), 10, false)), "03/11/2026");
+  eq("dueStatus(11 days early)", T.dueStatus(T.parseMDY("03/31/2026"), T.parseMDY("03/20/2026")), { state: "early", days: 11 });
+  eq("dueStatus(due today)", T.dueStatus(T.parseMDY("03/31/2026"), T.parseMDY("03/31/2026")), { state: "today", days: 0 });
+  eq("dueStatus(5 days late)", T.dueStatus(T.parseMDY("03/31/2026"), T.parseMDY("04/05/2026")), { state: "late", days: 5 });
+  eq("earlyPay($4,800 at 2%)", T.earlyPay(480000, 200), { discountCents: 9600, payCents: 470400 });
+  // $123.45 x 1.5% = $1.85175 -> 185c, one half-up rounding in integers
+  eq("earlyPay($123.45 at 1.5%)", T.earlyPay(12345, 150), { discountCents: 185, payCents: 12160 });
+  eq("weekday(12/14/2026)", T.weekday(T.parseMDY("12/14/2026")), "Monday");
   if (/toISOString|toLocaleDateString/.test(read("tools/tools.js"))) fail("math: tools/tools.js formats a date with toISOString/toLocaleDateString (use fmtMDY)");
 }
 

@@ -1,5 +1,5 @@
 /* ShelfSpace free tools (SEO row C3, 10/29/2026): DSO calculator, late-AR cost calculator,
- * net-terms policy builder, 280E tax calculator, cannabis loan calculator, mileage reimbursement calculator. One file renders every widget into <div data-ss-tool="dso|late-ar|net-terms|280e|loan|mileage">
+ * net-terms policy builder, 280E tax calculator, cannabis loan calculator, mileage reimbursement calculator, invoice due date calculator. One file renders every widget into <div data-ss-tool="dso|late-ar|net-terms|280e|loan|mileage|due-date">
  * on both the tool page and its /tools/embed/ page, so the two can never drift.
  *
  * Money is integer cents end to end: parseCents() reads "$1,234.56" without floats, every formula
@@ -239,10 +239,51 @@
     return L.join("\n");
   }
 
+  // ---------- invoice due date (12/14/2026) ----------
+
+  var DAY_MS = 86400000;
+  var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+  /** A UTC-midnight Date plus n whole days. */
+  function addDaysUTC(d, n) { return new Date(d.getTime() + n * DAY_MS); }
+
+  /** Whole days from a to b (negative when b is before a), both UTC midnights. */
+  function daysBetween(a, b) { return Math.round((b.getTime() - a.getTime()) / DAY_MS); }
+
+  /**
+   * The due date for an invoice on net terms. termsDays counts from the invoice date, or with eom from
+   * the last day of the invoice's month ("Net 30 EOM"). Due on receipt is termsDays 0.
+   */
+  function dueDate(invoiceDate, termsDays, eom) {
+    if (!invoiceDate || termsDays == null || termsDays < 0) return null;
+    var base = eom ? new Date(Date.UTC(invoiceDate.getUTCFullYear(), invoiceDate.getUTCMonth() + 1, 0)) : invoiceDate;
+    return addDaysUTC(base, termsDays);
+  }
+
+  /**
+   * Where an invoice stands on asOf: { days, state } with state "early" (days until due), "today" or
+   * "late" (days past due).
+   */
+  function dueStatus(due, asOf) {
+    var d = daysBetween(asOf, due);
+    if (d > 0) return { state: "early", days: d };
+    if (d === 0) return { state: "today", days: 0 };
+    return { state: "late", days: -d };
+  }
+
+  /** An early-payment discount ("2/10 net 30"): the discount and what the customer pays, in cents, rounded once. */
+  function earlyPay(amountCents, bps) {
+    var off = divRound(BigInt(amountCents) * BigInt(bps), 10000);
+    return { discountCents: off, payCents: amountCents - off };
+  }
+
+  function weekday(d) { return WEEKDAYS[d.getUTCDay()]; }
+
   var api = { parseCents: parseCents, parseInt10: parseInt10, parseBps: parseBps, parseTenths: parseTenths, divRound: divRound,
     fmtCents: fmtCents, fmtMDY: fmtMDY, parseMDY: parseMDY, dso: dso, daysLate: daysLate, lateCost: lateCost,
     buildPolicy: buildPolicy, DISCLAIMER: DISCLAIMER, tax280e: tax280e, loanPayment: loanPayment, loanCost: loanCost,
-    mileageRate: mileageRate, mileageTrip: mileageTrip, mileage: mileage };
+    mileageRate: mileageRate, mileageTrip: mileageTrip, mileage: mileage,
+    addDaysUTC: addDaysUTC, daysBetween: daysBetween, dueDate: dueDate, dueStatus: dueStatus, earlyPay: earlyPay, weekday: weekday };
   root.SSTools = api;
 
   // ---------- widgets ----------
@@ -462,6 +503,65 @@
 
   function fmtRate(tenths) { return (tenths / 10).toFixed(1).replace(/\.0$/, "") + "\u00a2"; }
 
+  function mountDueDate(el) {
+    var today = todayUTC();
+    var inv = field("Invoice date (MM/DD/YYYY)", { inputmode: "numeric", autocomplete: "off", value: fmtMDY(today) });
+    var terms = h("select", { id: "ss-f" + (++uid), class: "ss-in" }, ["0|Due on receipt", "7|Net 7", "10|Net 10", "15|Net 15", "30|Net 30", "45|Net 45", "60|Net 60", "90|Net 90", "30e|Net 30 EOM (from the end of the month)", "60e|Net 60 EOM (from the end of the month)", "custom|Another number of days"].map(function (x) {
+      var p = x.split("|"); var o = h("option", { value: p[0], text: p[1] }); if (p[0] === "30") o.setAttribute("selected", "selected"); return o; }));
+    var termsWrap = h("div", { class: "ss-field" }, [h("label", { for: terms.id, text: "Payment terms" }), terms]);
+    var custom = field("Days to pay", { inputmode: "numeric", autocomplete: "off", placeholder: "e.g. 21" });
+    custom.wrap.style.display = "none";
+    var amt = field("Invoice amount (optional)", { inputmode: "decimal", autocomplete: "off", placeholder: "e.g. 4,800" }, "Needed only for the early-payment discount");
+    var disc = field("Early-payment discount, % (optional)", { inputmode: "decimal", autocomplete: "off", placeholder: "e.g. 2" }, "The 2 in 2/10 net 30");
+    var discDays = field("Discount if paid within, days", { inputmode: "numeric", autocomplete: "off", placeholder: "e.g. 10" }, "The 10 in 2/10 net 30");
+    var asof = field("As of (MM/DD/YYYY)", { inputmode: "numeric", autocomplete: "off", value: fmtMDY(today) });
+    var oD = out("Due date"), oS = out("Status"), oX = out("Discount deadline"), oP = out("Pay to take the discount");
+    var msg = h("p", { class: "ss-msg", role: "status" });
+    var form = h("div", { class: "ss-form" }, [inv.wrap, termsWrap, custom.wrap, amt.wrap, disc.wrap, discDays.wrap, asof.wrap]);
+    var res = h("div", { class: "ss-results", "data-price-note": "calculator", "aria-live": "polite" }, [oD.wrap, oS.wrap, oX.wrap, oP.wrap, msg]);
+    el.appendChild(h("div", { class: "ss-card" }, [h("div", { class: "ss-card-h", text: "Invoice due date calculator" }), form, res]));
+    function run() {
+      [oD, oS, oX, oP].forEach(function (o) { o.v.textContent = "—"; }); msg.textContent = "";
+      custom.wrap.style.display = terms.value === "custom" ? "" : "none";
+      var i = parseMDY(inv.input.value), t = parseMDY(asof.input.value);
+      if (!i) { msg.textContent = "Enter the invoice date as MM/DD/YYYY."; return; }
+      var eom = /e$/.test(terms.value), n;
+      if (terms.value === "custom") {
+        n = parseInt10(custom.input.value, 0, 3650);
+        if (n == null) { msg.textContent = "Enter the number of days to pay, like 21."; return; }
+      } else n = parseInt10(terms.value.replace(/e$/, ""), 0, 3650);
+      var due = dueDate(i, n, eom);
+      oD.v.textContent = fmtMDY(due) + " (" + weekday(due) + ")";
+      var notes = [];
+      var wd = due.getUTCDay();
+      if (wd === 0 || wd === 6) notes.push("That's a " + weekday(due) + ". Say in your terms whether a weekend due date moves to the next business day.");
+      if (!t) { msg.textContent = "Enter the as-of date as MM/DD/YYYY to see how many days are left."; }
+      else {
+        var st = dueStatus(due, t);
+        oS.v.textContent = st.state === "today" ? "Due today" : st.state === "early" ? "Due in " + st.days + (st.days === 1 ? " day" : " days") : st.days + (st.days === 1 ? " day" : " days") + " past due";
+      }
+      var dRaw = disc.input.value.trim(), ddRaw = discDays.input.value.trim();
+      if (dRaw || ddRaw) {
+        var bps = parseBps(dRaw), dd = parseInt10(ddRaw, 0, 3650);
+        if (bps == null || bps >= 10000) { notes.push("The discount should be a percentage under 100, like 2 or 1.5."); }
+        else if (dd == null) { notes.push("Enter how many days the discount lasts, like 10."); }
+        else {
+          var dl = addDaysUTC(i, dd);
+          oX.v.textContent = fmtMDY(dl);
+          if (dd > daysBetween(i, due)) notes.push("The discount window runs past the due date, so the discount is in effect for the whole term.");
+          var a = amt.input.value.trim() ? parseCents(amt.input.value) : null;
+          if (amt.input.value.trim() && a == null) notes.push("The invoice amount should be a dollar amount.");
+          else if (a == null) oP.v.textContent = "Add the amount";
+          else { var ep = earlyPay(a, bps); oP.v.textContent = fmtCents(ep.payCents); notes.unshift("Paying by " + fmtMDY(dl) + " saves " + fmtCents(ep.discountCents) + "."); }
+        }
+      }
+      msg.textContent = (msg.textContent ? msg.textContent + " " : "") + notes.join(" ");
+    }
+    [inv, custom, amt, disc, discDays, asof].forEach(function (f) { f.input.addEventListener("input", run); });
+    terms.addEventListener("change", run);
+    run();
+  }
+
   function mountMileage(el) {
     var list = h("div", { class: "ss-trips" });
     var add = h("button", { type: "button", class: "ss-btn", text: "+ Add a trip" });
@@ -530,7 +630,7 @@
       if (el.getAttribute("data-ss-mounted")) return;
       el.setAttribute("data-ss-mounted", "1");
       var k = el.getAttribute("data-ss-tool");
-      if (k === "dso") mountDso(el); else if (k === "late-ar") mountLateAr(el); else if (k === "net-terms") mountNetTerms(el); else if (k === "280e") mountTax280e(el); else if (k === "loan") mountLoan(el); else if (k === "mileage") mountMileage(el);
+      if (k === "dso") mountDso(el); else if (k === "late-ar") mountLateAr(el); else if (k === "net-terms") mountNetTerms(el); else if (k === "280e") mountTax280e(el); else if (k === "loan") mountLoan(el); else if (k === "mileage") mountMileage(el); else if (k === "due-date") mountDueDate(el);
     });
     wireCopy();
   }
